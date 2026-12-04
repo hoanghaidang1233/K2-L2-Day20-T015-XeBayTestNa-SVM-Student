@@ -3,3 +3,4 @@ raw/
 *.part
 __pycache__/
 .idea/
+cvat_export/prelabel/raw/
