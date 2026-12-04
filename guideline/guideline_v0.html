@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Guideline v0 — Nhóm T015 XeBayTestNa</title>
+<style>
+  @page { size: A4 portrait; margin: 9mm 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.35;
+    color: #1e293b;
+    background: #fff;
+  }
+  .header {
+    border-bottom: 2.2px solid #0f4c81;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header h1 {
+    font-size: 13.5pt;
+    color: #0f4c81;
+    letter-spacing: -0.2px;
+  }
+  .header .sub {
+    font-size: 8.2pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .badge {
+    background: #0f4c81;
+    color: #fff;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  h2 {
+    font-size: 10pt;
+    color: #0f4c81;
+    border-left: 3px solid #0f4c81;
+    padding-left: 6px;
+    margin: 8px 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+  }
+  .note {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4.5px 7px;
+    font-size: 8.5pt;
+    margin-bottom: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.3pt;
+    margin-bottom: 4px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  code {
+    font-family: Consolas, monospace;
+    font-size: 8pt;
+    background: #f1f5f9;
+    padding: 0.5px 3px;
+    border-radius: 3px;
+    color: #0f4c81;
+  }
+  ol, ul {
+    padding-left: 16px;
+    margin-bottom: 4px;
+  }
+  li {
+    margin-bottom: 2.5px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .box {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 5px 8px;
+    background: #f8fafc;
+  }
+  .box h3 {
+    font-size: 9pt;
+    color: #0f4c81;
+    margin-bottom: 3px;
+  }
+  .box.warn {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .box.warn h3 {
+    color: #b45309;
+  }
+  .small {
+    font-size: 8pt;
+    color: #475569;
+  }
+  .footer {
+    margin-top: 7px;
+    padding-top: 4px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>GUIDELINE GÁN NHÃN VIDEO ROAD — NHÓM T015 (XeBayTestNa)</h1>
+    <div class="sub">AI20K · Lab Ngày 20 (Xưởng nhãn video Road/SVM) · Chuẩn tham chiếu: Road v2.0 &amp; QCVN 41 · Dữ liệu: 10 clip × 20 frame (5 fps, 1280 px) = 200 frame</div>
+  </div>
+  <div class="badge">VERSION v0</div>
+</div>
+
+<h2>1. Lớp nhãn chính đã chọn (5/9 lớp từ Road v2.0) &amp; Lý do</h2>
+<div class="note">
+  <b>Nguyên tắc cốt lõi:</b> Chỉ gán <b>phần tử đường</b>. <b>Không gán</b> xe máy, ô tô, xe buýt, xe tải, người đi bộ, người đi xe đạp. Khi phương tiện/người che phần tử đường, bật thuộc tính <code>occluded = true</code> cho phần tử đường đó.
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:14%">Lớp nhãn</th>
+      <th style="width:10%">Hình vẽ</th>
+      <th style="width:36%">Thuộc tính bắt buộc</th>
+      <th style="width:40%">Lý do chọn theo bộ dữ liệu nhóm (10 clip)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>lane</code></td>
+      <td>Polyline</td>
+      <td><code>color</code> (<code>white</code>/<code>yellow</code>), <code>style</code> (<code>solid</code>/<code>dashed</code>/<code>double</code>), <code>occluded</code> (<code>true</code>/<code>false</code>)</td>
+      <td>Phủ các đoạn đường lớn có vạch rõ (<code>[≥2]/10</code> clip) và kiểm soát độ lệch vạch ≤ 5 px.</td>
+    </tr>
+    <tr>
+      <td><code>drivable</code></td>
+      <td>Polygon</td>
+      <td><code>occluded</code> (<code>true</code>/<code>false</code>)</td>
+      <td>Phủ các đoạn hẻm nhỏ, vạch mờ hoặc không vạch (<code>[≥2]/10</code> clip) — xác định vùng xe chạy được.</td>
+    </tr>
+    <tr>
+      <td><code>traffic_light</code></td>
+      <td>BBox</td>
+      <td><code>color</code> (<code>red</code>/<code>yellow</code>/<code>green</code>/<code>off</code>/<code>unknown</code>), <code>occluded</code> (<code>true</code>/<code>false</code>)</td>
+      <td>Bắt buộc tại các giao lộ có đèn (<code>[≥2]/10</code> clip) và theo dõi lỗi <code>flicker</code> màu đèn theo thời gian.</td>
+    </tr>
+    <tr>
+      <td><code>traffic_sign</code></td>
+      <td>BBox</td>
+      <td><code>group</code> (<code>cam</code>/<code>nguy_hiem</code>/<code>hieu_lenh</code>/<code>chi_dan</code>/<code>phu</code>), <code>occluded</code> (<code>true</code>/<code>false</code>)</td>
+      <td>Phủ các đoạn nhiều biển báo (<code>[≥2]/10</code> clip), đặc trưng giao thông VN (biển cũ/mới, biển phụ).</td>
+    </tr>
+    <tr>
+      <td><code>crosswalk</code></td>
+      <td>Polygon</td>
+      <td><code>occluded</code> (<code>true</code>/<code>false</code>)</td>
+      <td>Xuất hiện tập trung tại giao lộ đô thị (<code>[...]/10</code> clip), giúp kiểm tra độ ổn định polygon giữa các frame.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="small"><i>4 lớp không chọn ở v0 (<code>road_curb</code>, <code>stop_line</code>, <code>road_arrow</code>, <code>road_text</code>):</i> xuất hiện không đều trên 10 clip hoặc bị xe máy che kín liên tục; tập trung nguồn lực đảm bảo chất lượng 5 lớp cốt lõi. (Cập nhật số liệu <code>x/10</code> khớp <code>sources.csv</code>).</div>
+
+<h2>2. Năm quy tắc bắt buộc cho gán nhãn chuỗi video (CVAT Tracks)</h2>
+<ol>
+  <li><b>Giữ ID xuyên suốt (<code>QCV-21</code>, <code>QCV-23</code>):</b> Mỗi phần tử đường mang <b>1 ID duy nhất</b> suốt clip; không gộp 2 vật vào cùng 1 ID. Vẽ tại <b>keyframe</b> và để CVAT nội suy (interpolation); chỉ chỉnh frame bị lệch &gt; 5 px (polyline) hoặc nhảy giật &gt; 10 px giữa 2 frame liền nhau.</li>
+  <li><b>Xử lý khi bị xe máy/phương tiện che khuất (Occlusion):</b> Bị che một phần nhưng vẫn nhận ra liên tục → giữ nguyên ID và đặt <code>occluded = true</code>. Bị che khuất hoàn toàn <b>≤ 3 frame liên tiếp</b> (≤ 0,6 s) rồi hiện lại đúng vị trí nối tiếp → giữ ID cũ (bật <code>outside = 1</code> tại frame bị che kín rồi nối lại).</li>
+  <li><b>Khi nào kết thúc một track (<code>QCV-24</code>):</b> Bật <code>outside = 1</code> ngay tại frame đầu tiên vật rời hẳn khỏi khung hình, đi vào vùng không gán, hoặc bị che hoàn toàn <b>&gt; 3 frame liên tiếp</b> không còn dấu vết.</li>
+  <li><b>Khi nào mở track mới:</b> Mở ID mới khi (a) vật mới vào khung hình; (b) vạch làn thay đổi cấu trúc rõ qua ngã tư không nối tiếp; hoặc (c) vật xuất hiện lại sau khi bị che hoàn toàn &gt; 3 frame và không chắc chắn là cùng vật cũ <i>(ghi vào <code>edge_cases.csv</code>)</i>.</li>
+  <li><b>Đổi thuộc tính theo thời gian — Chống flicker (<code>QCV-22</code>):</b> Chỉ đổi thuộc tính (<code>color</code> đèn, <code>style</code> vạch, <code>occluded</code>) <b>đúng tại frame ngoài thực tế đổi</b>. Tuyệt đối không để thuộc tính nhảy qua lại giữa 2 frame liền nhau. Nếu đèn quá mờ/chói không rõ màu → đặt <code>color = unknown</code>.</li>
+</ol>
+
+<div class="cols">
+  <div class="box warn">
+    <h3>3. Vùng không gán (Ignore Regions)</h3>
+    <ul>
+      <li><b>Chữ in trên hình (Overlay):</b> Giờ, ngày, tốc độ, logo camera, toạ độ GPS cố định ở mép ảnh <i>(bắt buộc che toạ độ GPS, biển số, mặt người khi đưa ảnh ra ngoài theo <code>QCD-26</code>)</i>.</li>
+      <li><b>Bộ phận xe quay:</b> Nắp capo ô tô, gương chiếu hậu, cần gạt nước, đầu xe/kính chắn gió của xe quay.</li>
+      <li><b>Nhiễu ống kính/thời tiết:</b> Vết bẩn cố định, giọt nước mưa đọng lớn trên kính, vùng chói nắng trắng xoá mất chi tiết đường.</li>
+      <li><b>Vật quá xa/nhỏ:</b> Đèn/biển ở đường chân trời có chiều rộng hoặc cao <code>&lt; 12 px</code>, không nhận diện được màu hoặc nhóm.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>4. Danh sách ca chưa rõ (Open Edge Cases)</h3>
+    <ol>
+      <li><b>Đèn đếm ngược (countdown):</b> Gộp chung bbox <code>traffic_light</code> hay bỏ qua không gán?</li>
+      <li><b>Vạch làn mờ &gt; 50% / bị xe máy che kéo dài:</b> Ngưỡng mờ nào bỏ qua; che bao nhiêu frame thì mở track mới?</li>
+      <li><b>Biển phụ dưới biển chính:</b> Vẽ bbox <code>traffic_sign</code> (<code>group=phu</code>) riêng hay gộp chung biển chính?</li>
+      <li><b><code>drivable</code> trong hẻm có xe đỗ lấn lề:</b> Cắt vòng tránh xe đỗ cố định hay phủ xuyên qua xe đang chạy?</li>
+      <li><b>Đèn hướng cắt ngang tại giao lộ:</b> Chỉ gán đèn cho hướng xe đang đi hay gán mọi đèn thấy rõ mặt trước?</li>
+    </ol>
+  </div>
+</div>
+
+<div class="footer">
+  <span><b>Bước tiếp theo (Task 1):</b> Mỗi thành viên gán thử 1 frame trên CVAT theo v0 → ghi ca phân vân vào <code>reports/edge_cases.csv</code> (≥ 3 dòng).</span>
+  <span>Nhóm T015 · XeBayTestNa · Guideline v0 (1/1)</span>
+</div>
+
+</body>
+</html>
