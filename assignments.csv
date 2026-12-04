@@ -12,4 +12,4 @@ TV3,Annotator 3,admin,XeBayTestNa_c10_ann3,c10,overlap,20,2,cvat_export/XeBayTes
 TV3,Annotator 3,admin,XeBayTestNa_c06,c06,riêng,20,3,cvat_export/XeBayTestNa_c06_ann3.xml,giao lộ có đèn
 TV3,Annotator 3,admin,XeBayTestNa_c07,c07,riêng,20,4,cvat_export/XeBayTestNa_c07_ann3.xml,vạch rõ
 TV4,Reviewer,quannt,XeBayTestNa_c08,c08,riêng,20,1,cvat_export/XeBayTestNa_c08_ann4.xml,vạch rõ
-TV5,Guideline owner,,XeBayTestNa_c09,c09,riêng,20,1,cvat_export/XeBayTestNa_c09_ann5.xml,nhiều biển
+TV5,Guideline owner,phucnt,XeBayTestNa_c09,c09,riêng,20,1,cvat_export/XeBayTestNa_c09_ann5.xml,nhiều biển
