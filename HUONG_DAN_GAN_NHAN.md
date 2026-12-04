@@ -30,8 +30,8 @@ Không cần mạng chung. Việc của bạn nằm trong [`assignments.csv`](as
 ## 1. Lấy dữ liệu và tạo task của bạn
 
 ```powershell
-git clone https://github.com/hoanghaidang1233/K2-L2-Day20-T015-XeBayTestNa
-cd K2-L2-Day20-T015-XeBayTestNa
+git clone https://github.com/hoanghaidang1233/K2-L2-Day20-T015-XeBayTestNa-SVM-Student
+cd K2-L2-Day20-T015-XeBayTestNa-SVM-Student
 python code/cvat_member.py --member TV2 --dry-run
 python code/cvat_member.py --member TV2
 ```

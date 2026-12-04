@@ -34,7 +34,7 @@ Bước 2 không xoá ảnh trong các commit cũ. Chọn **một** cách:
   ```powershell
   pip install git-filter-repo
   git filter-repo --path frames --path contact_sheet.jpg --invert-paths --force
-  git remote add origin https://github.com/hoanghaidang1233/K2-L2-Day20-T015-XeBayTestNa
+  git remote add origin https://github.com/hoanghaidang1233/K2-L2-Day20-T015-XeBayTestNa-SVM-Student
   git push --force origin main
   ```
   Báo cả nhóm **xoá bản clone cũ và clone lại** — nếu ai push từ bản cũ, ảnh sẽ quay lại.

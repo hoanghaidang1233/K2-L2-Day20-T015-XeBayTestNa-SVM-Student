@@ -1,7 +1,7 @@
 # Hướng dẫn dữ liệu — Nhóm T015 XeBayTestNa (Lab Ngày 20)
 
 Gói `XeBayTestNa_frames.zip` chứa **ảnh dữ liệu** của nhóm — tải tại Google Drive: <https://drive.google.com/file/d/1PENu3Ir4z0qDJkQzGRUbxk7jU6ihbAgN/view?usp=drive_link>. Repo GitHub chỉ có báo cáo, nhãn CVAT và code:
-<https://github.com/hoanghaidang1233/K2-L2-Day20-T015-XeBayTestNa>
+<https://github.com/hoanghaidang1233/K2-L2-Day20-T015-XeBayTestNa-SVM-Student>
 
 > ⚠️ **Chỉ dùng nội bộ lớp.** Ảnh **chưa làm mờ** biển số xe và mặt người. Không đăng lại ảnh lên mạng, slide hay bảng chung
 > nếu chưa làm mờ (QCD-26).
@@ -52,8 +52,8 @@ Khi dùng lại phải ghi nguồn như trên. Không có clip tự quay, không
 
 1. Clone repo và giải nén gói vào **thư mục gốc của repo** (để có `frames/` cạnh `code/`):
    ```powershell
-   git clone https://github.com/hoanghaidang1233/K2-L2-Day20-T015-XeBayTestNa
-   cd K2-L2-Day20-T015-XeBayTestNa
+   git clone https://github.com/hoanghaidang1233/K2-L2-Day20-T015-XeBayTestNa-SVM-Student
+   cd K2-L2-Day20-T015-XeBayTestNa-SVM-Student
    Expand-Archive $HOME\Downloads\XeBayTestNa_frames.zip -DestinationPath . -Force
    ```
 2. Kiểm gói:
