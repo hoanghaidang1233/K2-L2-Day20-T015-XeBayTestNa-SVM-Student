@@ -20,6 +20,7 @@ Gói nộp của nhóm **XeBayTestNa (T015)** cho Lab Ngày 20, AI20K. Nhóm t�
 .
 ├── README.md
 ├── sources.csv              # Nguồn và giấy phép/đồng ý của 10 clip
+├── code/                    # pick_segments.py, cut_frames.py, check_dataset.py
 ├── contact_sheet.jpg        # Ảnh ghép xem nhanh 10 clip
 ├── frames/                  # 10 clip × 20 frame, rộng 1280 px
 │   ├── c01/ XeBayTestNa_c01_001.jpg … _020.jpg
@@ -44,20 +45,32 @@ Gói nộp của nhóm **XeBayTestNa (T015)** cho Lab Ngày 20, AI20K. Nhóm t�
 
 | | Số lượng |
 |---|---|
-| Clip | 10 (… tự quay, … camera hành trình người thân, … Creative Commons) |
-| Frame | 200 (20 frame/clip, 5 fps, đoạn 4 s) |
-| Overlap clip | `c..`, `c..` (… giao lộ có đèn, … vạch mờ / bị xe máy che) |
-| Clip đã loại | … — lý do: … |
+| Clip | 10 (0 tự quay, 0 camera hành trình người thân, 10 Creative Commons) |
+| Nguồn | [Hanoi 4K – Night Drive – Vietnam Driving Tour](https://www.youtube.com/watch?v=ESAeLT-WZdY), kênh Vietnam Silent Routes, giấy phép **CC BY** |
+| Frame | 200 (20 frame/clip, 5 fps, đoạn 4 s, rộng 1280 px) |
+| Overlap clip | `c03` (hẻm, không vạch, xe máy), `c10` (giao lộ có đèn, xe máy che kín làn) |
+| Clip đã loại | Bản tải đầu tiên của video (file tải dở, hỏng dữ liệu AV1) — tải lại bằng yt-dlp |
 
-Loại cảnh: giao lộ có đèn …/10 · vạch rõ …/10 · hẻm/vạch mờ …/10 · nhiều biển …/10 · đêm/mưa …/10.
+Loại cảnh: giao lộ có đèn 3/10 (c02, c06, c10) · vạch rõ 3/10 (c01, c07, c08) · hẻm/vạch mờ 2/10 (c03, c05) · nhiều biển 2/10 (c04, c09) · đêm 10/10.
 
-Cắt frame (ví dụ clip c01):
+> ⚠️ Cả 10 clip lấy từ **cùng 1 video** (10 đoạn ngẫu nhiên rải đều trên 47 phút), trong khi lab yêu cầu 10 video khác nhau. Đã ghi ở cột `note` của `sources.csv`.
+
+Thời điểm bắt đầu của 10 đoạn (05:01, 08:34, 13:27, 18:36, 20:16, 26:28, 32:11, 36:34, 39:46, 42:30) được chọn bằng `code/pick_segments.py`: chia video thành 10 khoảng bằng nhau, bỏ 1 phút đầu/cuối, chọn ngẫu nhiên 1 đoạn trong mỗi khoảng (seed 20). Chỉ tải về đúng 10 đoạn 5 s, không tải cả video.
+
+Tái tạo dữ liệu:
 
 ```bash
-mkdir -p frames/c01
-ffmpeg -ss 00:01:23 -i raw/v01.mp4 -vf "fps=5,scale=1280:-2" \
+python code/pick_segments.py "https://www.youtube.com/watch?v=ESAeLT-WZdY" --duration 2837 \
+       --channel "Vietnam Silent Routes" --licence "CC BY (Creative Commons Attribution)"
+python code/cut_frames.py --team XeBayTestNa --pre-cut   # 20 frame/clip + contact sheet
+python code/check_dataset.py --team XeBayTestNa          # kiểm QCD-25, QCD-27, loại cảnh
+```
+
+Lệnh ffmpeg mà `cut_frames.py` chạy cho mỗi clip:
+
+```bash
+ffmpeg -ss <start> -i raw/c01.mp4 -vf "fps=5,scale=1280:-2" \
        -frames:v 20 -q:v 2 frames/c01/XeBayTestNa_c01_%03d.jpg
-ls frames/c01 | wc -l   # phải ra 20
 ```
 
 ## Lớp nhãn đã chọn (guideline v0)
