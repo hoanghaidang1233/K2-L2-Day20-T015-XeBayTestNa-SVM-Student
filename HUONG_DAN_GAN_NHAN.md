@@ -36,7 +36,7 @@ python code/cvat_member.py --member TV2 --dry-run
 python code/cvat_member.py --member TV2
 ```
 
-> **Bắt buộc:** ảnh (`frames/`) không có trên GitHub. Tải `XeBayTestNa_frames.zip` từ Drive của nhóm rồi giải nén
+> **Bắt buộc:** ảnh (`frames/`) không có trên GitHub. Tải [`XeBayTestNa_frames.zip`](https://drive.google.com/file/d/1PENu3Ir4z0qDJkQzGRUbxk7jU6ihbAgN/view?usp=drive_link) từ Drive rồi giải nén
 > vào thư mục gốc của repo trước khi chạy:
 > `Expand-Archive $HOME\Downloads\XeBayTestNa_frames.zip -DestinationPath .`
 

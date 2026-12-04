@@ -1,6 +1,6 @@
 # Gỡ dữ liệu ảnh khỏi GitHub — làm khi nhóm đã xong hết
 
-> **Trạng thái (2026-12-04):** đã làm bước 2 và 4 (ảnh bỏ khỏi git, `.gitignore`, tài liệu). Còn bước 1 (kiểm bản Drive) và bước 3 (ảnh vẫn nằm trong các commit cũ).
+> **Trạng thái (2026-12-04):** đã làm bước 1, 2, 4 — zip đã kiểm (211 ảnh khớp SHA-256) và để trên Drive: <https://drive.google.com/file/d/1PENu3Ir4z0qDJkQzGRUbxk7jU6ihbAgN/view?usp=drive_link>. Còn bước 3 (ảnh vẫn nằm trong các commit cũ).
 
 Trong lúc làm lab, `frames/` (200 frame + 10 contact sheet) và `contact_sheet.jpg` được để trên GitHub cho cả nhóm
 dùng chung. Khi đã xong Round 2, QC, present, làm theo các bước dưới. Người làm: **TV1 (Data lead)**.

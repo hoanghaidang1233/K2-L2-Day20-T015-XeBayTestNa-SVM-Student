@@ -2,7 +2,7 @@
 
 Gói nộp của nhóm **XeBayTestNa (T015)** cho Lab Ngày 20, AI20K. Nhóm tự thu thập 10 video giao thông Việt Nam quay từ camera phía trước xe, cắt thành 10 clip × 20 frame = **200 frame**, rồi đi hết quy trình gán nhãn: pre-label → gán độc lập → đo đồng thuận → xử lý ca khó → guideline v1 → kiểm tra mẫu → quyết định **Release / Hold / Rework**.
 
-> ⚠️ Ảnh dữ liệu (`frames/`, `contact_sheet.jpg`) **không có trên GitHub**: tải `XeBayTestNa_frames.zip` từ Drive của nhóm rồi giải nén vào thư mục repo (`Expand-Archive XeBayTestNa_frames.zip -DestinationPath .`). Repo chỉ chứa báo cáo, nhãn CVAT và code. Hướng dẫn dữ liệu: [`HUONG_DAN_DU_LIEU.md`](HUONG_DAN_DU_LIEU.md) (kèm [`checksums_sha256.txt`](checksums_sha256.txt) để kiểm gói). Không đưa video gốc lên đây. Ảnh chưa làm mờ biển số / mặt người: ảnh đưa ra ngoài nhóm (slide, form, bảng chung) phải làm mờ trước (QCD-26).
+> ⚠️ Ảnh dữ liệu (`frames/`, `contact_sheet.jpg`) **không có trên GitHub**: tải [`XeBayTestNa_frames.zip`](https://drive.google.com/file/d/1PENu3Ir4z0qDJkQzGRUbxk7jU6ihbAgN/view?usp=drive_link) (Google Drive, 36 MB) rồi giải nén vào thư mục repo (`Expand-Archive XeBayTestNa_frames.zip -DestinationPath .`). Repo chỉ chứa báo cáo, nhãn CVAT và code. Hướng dẫn dữ liệu: [`HUONG_DAN_DU_LIEU.md`](HUONG_DAN_DU_LIEU.md) (kèm [`checksums_sha256.txt`](checksums_sha256.txt) để kiểm gói). Không đưa video gốc lên đây. Ảnh chưa làm mờ biển số / mặt người: ảnh đưa ra ngoài nhóm (slide, form, bảng chung) phải làm mờ trước (QCD-26).
 
 ## Thành viên và vai trò
 
