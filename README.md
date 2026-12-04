@@ -20,7 +20,9 @@ Gói nộp của nhóm **XeBayTestNa (T015)** cho Lab Ngày 20, AI20K. Nhóm t�
 .
 ├── README.md
 ├── sources.csv              # Nguồn và giấy phép/đồng ý của 10 clip
-├── code/                    # pick_segments.py, cut_frames.py, check_dataset.py
+├── code/                    # Task 0: pick_segments.py, cut_frames.py, check_dataset.py
+│                            # Task 2: prelabel_eval.py · Task 4/6: iaa.py · Task 6: qc_tracks.py, qc_decide.py
+│                            # cvat_io.py (đọc CVAT XML), test_metrics.py (kiểm bằng ví dụ tính tay)
 ├── contact_sheet.jpg        # Ảnh ghép xem nhanh 10 clip
 ├── frames/                  # 10 clip × 20 frame, rộng 1280 px
 │   ├── c01/ XeBayTestNa_c01_001.jpg … _020.jpg
