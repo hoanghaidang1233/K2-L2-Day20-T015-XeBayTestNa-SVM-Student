@@ -14,6 +14,20 @@ Gói nộp của nhóm **XeBayTestNa (T015)** cho Lab Ngày 20, AI20K. Nhóm t�
 | … | Reviewer | … |
 | … | Guideline owner | … |
 
+## Phân công dữ liệu
+
+Chi tiết từng task nằm trong [`assignments.csv`](assignments.csv) (người · vai · task CVAT · clip · thứ tự làm · tên file export). Điền cột `cvat_user` rồi chạy `python code/cvat_setup.py` để CVAT tự giao task cho đúng người.
+
+| Người | Vai R1 | Overlap (làm trước) | Clip riêng | Frame |
+|---|---|---|---|---|
+| TV1 | Data lead + Annotator 1 | c03, c10 | **c02** (pre-label SAM3), c01 | 80 |
+| TV2 | Annotator 2 | c03, c10 | c04, c05 | 80 |
+| TV3 | Annotator 3 | c03, c10 | c06, c07 | 80 |
+| TV4 | Reviewer | — | c08 | 20 + kiểm chéo, chốt team-gold |
+| TV5 | Guideline owner | — | c09 | 20 + edge case, form, guideline v1 |
+
+Round 2 đổi vai: TV4 → Annotator, TV5 → Reviewer, TV2 → Guideline owner.
+
 ## Cấu trúc thư mục
 
 ```

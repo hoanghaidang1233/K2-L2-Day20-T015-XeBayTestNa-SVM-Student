@@ -1,8 +1,9 @@
 """Create the CVAT project (labels from cvat/labels_v0.json) and one task per clip from frames/.
 
 Overlap clips (sources.csv overlap=yes) get one task per annotator: XeBayTestNa_c03_ann1, _ann2, ...
-Other clips get one task: XeBayTestNa_c01. Existing project/tasks with the same name are reused/skipped,
-so the script can be re-run safely.
+Other clips get one task: XeBayTestNa_c01. Existing project/tasks with the same name are reused,
+so the script can be re-run safely — e.g. once more after filling the cvat_user column of
+assignments.csv, to set the CVAT assignee of every task and its jobs.
 
 Usage
     python code/cvat_setup.py --dry-run                       # only print what would be created
@@ -47,15 +48,23 @@ def main() -> None:
     ap.add_argument("--frames", default="frames")
     ap.add_argument("--sources", default="sources.csv")
     ap.add_argument("--annotators", type=int, default=3, help="annotators in the team (3 for a team of 5, 2 for 4)")
+    ap.add_argument("--assign", default="assignments.csv",
+                    help="CSV task -> cvat_user; tasks with an empty cvat_user are left unassigned")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+
+    assign = {}
+    if args.assign and Path(args.assign).exists():
+        with open(args.assign, encoding="utf-8-sig", newline="") as f:
+            assign = {r["task"]: r["cvat_user"].strip() for r in csv.DictReader(f) if r.get("cvat_user", "").strip()}
 
     labels = json.loads(Path(args.labels).read_text(encoding="utf-8"))
     tasks = plan_tasks(Path(args.frames), Path(args.sources), args.annotators)
     print(f"Project: {args.project} ({len(labels)} lớp: {', '.join(l['name'] for l in labels)})")
     for name, imgs in tasks:
-        print(f"  task {name}: {len(imgs)} ảnh ({imgs[0].name} … {imgs[-1].name})")
-    print(f"Tổng: {len(tasks)} task")
+        who = f" → {assign[name]}" if name in assign else ""
+        print(f"  task {name}: {len(imgs)} ảnh ({imgs[0].name} … {imgs[-1].name}){who}")
+    print(f"Tổng: {len(tasks)} task, {len(assign)} task đã có người nhận trong {args.assign}")
     if args.dry_run:
         return
 
@@ -78,18 +87,30 @@ def main() -> None:
             project = client.projects.create({"name": args.project, "labels": labels})
             print(f"Đã tạo project #{project.id}")
 
-        existing = {t.name for t in client.tasks.list() if t.project_id == project.id}
+        existing = {t.name: t for t in client.tasks.list() if t.project_id == project.id}
+        users = {u.username: u.id for u in client.users.list()} if assign else {}
+        missing_users = sorted({u for u in assign.values() if u not in users})
+        if missing_users:
+            print(f"⚠️ Không có tài khoản CVAT: {', '.join(missing_users)} — tạo tài khoản trước, các task đó chưa được gán")
         for name, imgs in tasks:
-            if name in existing:
-                print(f"  bỏ qua {name}: đã có")
-                continue
-            task = client.tasks.create_from_data(
-                spec={"name": name, "project_id": project.id},
-                resources=[str(p) for p in imgs],
-                resource_type=ResourceType.LOCAL,
-                data_params={"image_quality": 100, "sorting_method": "lexicographical"},
-            )
-            print(f"  đã tạo {name} (#{task.id}, {task.size} frame)")
+            task = existing.get(name)
+            if task:
+                print(f"  có sẵn {name} (#{task.id})")
+            else:
+                task = client.tasks.create_from_data(
+                    spec={"name": name, "project_id": project.id},
+                    resources=[str(p) for p in imgs],
+                    resource_type=ResourceType.LOCAL,
+                    data_params={"image_quality": 100, "sorting_method": "lexicographical"},
+                )
+                print(f"  đã tạo {name} (#{task.id}, {task.size} frame)")
+            uid = users.get(assign.get(name, ""))
+            if uid:
+                # task assignee + every job of the task, so the annotator sees it in their job list
+                task.update({"assignee_id": uid})
+                for job in task.get_jobs():
+                    job.update({"assignee": uid})
+                print(f"    → giao cho {assign[name]}")
         print(f"Xong. Mở {args.host}/projects/{project.id}")
 
 

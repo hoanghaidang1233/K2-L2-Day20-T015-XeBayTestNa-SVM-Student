@@ -1,0 +1,15 @@
+member,role_r1,cvat_user,task,clip,kind,frames,order,export_file,scene
+TV1,Data lead + Annotator 1,,XeBayTestNa_c03_ann1,c03,overlap,20,1,cvat_export/XeBayTestNa_c03_ann1.xml,hẻm – vạch mờ
+TV1,Data lead + Annotator 1,,XeBayTestNa_c10_ann1,c10,overlap,20,2,cvat_export/XeBayTestNa_c10_ann1.xml,giao lộ có đèn
+TV1,Data lead + Annotator 1,,XeBayTestNa_c02,c02,prelabel + riêng,20,3,cvat_export/XeBayTestNa_c02_prelabel.xml + cvat_export/XeBayTestNa_c02_ann1.xml,giao lộ có đèn
+TV1,Data lead + Annotator 1,,XeBayTestNa_c01,c01,riêng,20,4,cvat_export/XeBayTestNa_c01_ann1.xml,vạch rõ
+TV2,Annotator 2,,XeBayTestNa_c03_ann2,c03,overlap,20,1,cvat_export/XeBayTestNa_c03_ann2.xml,hẻm – vạch mờ
+TV2,Annotator 2,,XeBayTestNa_c10_ann2,c10,overlap,20,2,cvat_export/XeBayTestNa_c10_ann2.xml,giao lộ có đèn
+TV2,Annotator 2,,XeBayTestNa_c04,c04,riêng,20,3,cvat_export/XeBayTestNa_c04_ann2.xml,nhiều biển
+TV2,Annotator 2,,XeBayTestNa_c05,c05,riêng,20,4,cvat_export/XeBayTestNa_c05_ann2.xml,hẻm – vạch mờ
+TV3,Annotator 3,,XeBayTestNa_c03_ann3,c03,overlap,20,1,cvat_export/XeBayTestNa_c03_ann3.xml,hẻm – vạch mờ
+TV3,Annotator 3,,XeBayTestNa_c10_ann3,c10,overlap,20,2,cvat_export/XeBayTestNa_c10_ann3.xml,giao lộ có đèn
+TV3,Annotator 3,,XeBayTestNa_c06,c06,riêng,20,3,cvat_export/XeBayTestNa_c06_ann3.xml,giao lộ có đèn
+TV3,Annotator 3,,XeBayTestNa_c07,c07,riêng,20,4,cvat_export/XeBayTestNa_c07_ann3.xml,vạch rõ
+TV4,Reviewer,,XeBayTestNa_c08,c08,riêng,20,1,cvat_export/XeBayTestNa_c08_ann4.xml,vạch rõ
+TV5,Guideline owner,,XeBayTestNa_c09,c09,riêng,20,1,cvat_export/XeBayTestNa_c09_ann5.xml,nhiều biển
