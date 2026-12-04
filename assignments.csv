@@ -1,8 +1,8 @@
 member,role_r1,cvat_user,task,clip,kind,frames,order,export_file,scene
-TV1,Data lead + Annotator 1,,XeBayTestNa_c03_ann1,c03,overlap,20,1,cvat_export/XeBayTestNa_c03_ann1.xml,hẻm – vạch mờ
-TV1,Data lead + Annotator 1,,XeBayTestNa_c10_ann1,c10,overlap,20,2,cvat_export/XeBayTestNa_c10_ann1.xml,giao lộ có đèn
-TV1,Data lead + Annotator 1,,XeBayTestNa_c02,c02,prelabel + riêng,20,3,cvat_export/XeBayTestNa_c02_prelabel.xml + cvat_export/XeBayTestNa_c02_ann1.xml,giao lộ có đèn
-TV1,Data lead + Annotator 1,,XeBayTestNa_c01,c01,riêng,20,4,cvat_export/XeBayTestNa_c01_ann1.xml,vạch rõ
+TV1,Data lead + Annotator 1,hoanghaidang,XeBayTestNa_c03_ann1,c03,overlap,20,1,cvat_export/XeBayTestNa_c03_ann1.xml,hẻm – vạch mờ
+TV1,Data lead + Annotator 1,hoanghaidang,XeBayTestNa_c10_ann1,c10,overlap,20,2,cvat_export/XeBayTestNa_c10_ann1.xml,giao lộ có đèn
+TV1,Data lead + Annotator 1,hoanghaidang,XeBayTestNa_c02,c02,prelabel + riêng,20,3,cvat_export/XeBayTestNa_c02_prelabel.xml + cvat_export/XeBayTestNa_c02_ann1.xml,giao lộ có đèn
+TV1,Data lead + Annotator 1,hoanghaidang,XeBayTestNa_c01,c01,riêng,20,4,cvat_export/XeBayTestNa_c01_ann1.xml,vạch rõ
 TV2,Annotator 2,khanhtrinh,XeBayTestNa_c03_ann2,c03,overlap,20,1,cvat_export/XeBayTestNa_c03_ann2.xml,hẻm – vạch mờ
 TV2,Annotator 2,khanhtrinh,XeBayTestNa_c10_ann2,c10,overlap,20,2,cvat_export/XeBayTestNa_c10_ann2.xml,giao lộ có đèn
 TV2,Annotator 2,khanhtrinh,XeBayTestNa_c04,c04,riêng,20,3,cvat_export/XeBayTestNa_c04_ann2.xml,nhiều biển
