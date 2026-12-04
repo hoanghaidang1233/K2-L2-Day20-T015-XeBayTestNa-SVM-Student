@@ -11,13 +11,13 @@
 
 | # | Lớp nhãn | Hình vẽ | Thuộc tính bắt buộc | Lý do chọn theo dữ liệu nhóm (10 clip) |
 |---|---|---|---|---|
-| 1 | `lane` | Polyline | `color` (`white`/`yellow`), `style` (`solid`/`dashed`/`double`), `occluded` (`true`/`false`) | Phủ các đoạn đường lớn có vạch rõ (`[≥2]/10` clip) và kiểm soát độ lệch vạch ≤ 5 px. |
-| 2 | `drivable` | Polygon | `occluded` (`true`/`false`) | Phủ các đoạn hẻm nhỏ, vạch mờ hoặc không có vạch (`[≥2]/10` clip) — xác định vùng xe chạy được. |
-| 3 | `traffic_light` | BBox | `color` (`red`/`yellow`/`green`/`off`/`unknown`), `occluded` (`true`/`false`) | Bắt buộc cho các đoạn giao lộ có đèn (`[≥2]/10` clip) và theo dõi lỗi `flicker` màu đèn. |
-| 4 | `traffic_sign` | BBox | `group` (`cam`/`nguy_hiem`/`hieu_lenh`/`chi_dan`/`phu`), `occluded` (`true`/`false`) | Phủ các đoạn nhiều biển báo (`[≥2]/10` clip), đặc trưng giao thông VN (biển cũ/mới, biển phụ). |
-| 5 | `crosswalk` | Polygon | `occluded` (`true`/`false`) | Xuất hiện tập trung tại giao lộ đô thị (`[điền số]/10` clip), giúp đo ổn định polygon trên chuỗi frame. |
+| 1 | `lane` | Polyline | `color` (`white`/`yellow`), `style` (`solid`/`dashed`/`double`), `occluded` (`true`/`false`) | Phủ các đoạn đường lớn có vạch rõ (`3/10` clip: c01, c07, c08) và kiểm soát độ lệch vạch ≤ 5 px. |
+| 2 | `drivable` | Polygon | `occluded` (`true`/`false`) | Phủ các đoạn hẻm nhỏ, vạch mờ hoặc không có vạch (`2/10` clip: c03, c05) — xác định vùng xe chạy được. |
+| 3 | `traffic_light` | BBox | `color` (`red`/`yellow`/`green`/`off`/`unknown`), `occluded` (`true`/`false`) | Bắt buộc cho các đoạn giao lộ có đèn (`3/10` clip: c02, c06, c10 — c10 là overlap clip) và theo dõi lỗi `flicker` màu đèn. |
+| 4 | `traffic_sign` | BBox | `group` (`cam`/`nguy_hiem`/`hieu_lenh`/`chi_dan`/`phu`), `occluded` (`true`/`false`) | Phủ các đoạn nhiều biển báo (`2/10` clip: c04, c09), đặc trưng giao thông VN (biển cũ/mới, biển phụ). |
+| 5 | `crosswalk` | Polygon | `occluded` (`true`/`false`) | Xuất hiện tập trung tại giao lộ đô thị (`3/10` clip: c01, c02, c06), giúp đo ổn định polygon trên chuỗi frame. |
 
-*4 lớp không chọn ở v0 (`road_curb`, `stop_line`, `road_arrow`, `road_text`):* xuất hiện không đồng đều trên 10 clip của nhóm hoặc thường bị xe máy che khuất hoàn toàn; ưu tiên tập trung chất lượng cho 5 lớp cốt lõi trên. *(Cập nhật chính xác tỷ lệ `x/10 clip` từ `sources.csv` / `contact_sheet.jpg` của nhóm).*
+*4 lớp không chọn ở v0 (`road_curb`, `stop_line`, `road_arrow`, `road_text`):* xuất hiện không đồng đều trên 10 clip của nhóm hoặc thường bị xe máy che khuất hoàn toàn; ưu tiên tập trung chất lượng cho 5 lớp cốt lõi trên. Cả 10 clip là **cảnh đêm** (đèn đường, biển hiệu phản chiếu trên mặt đường ướt), nên vạch làn nhìn chung mờ hơn ban ngày — lý do chọn `drivable` song song với `lane`. *(Số liệu `x/10` lấy từ `sources.csv` và `contact_sheet.jpg`.)*
 
 ---
 

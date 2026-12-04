@@ -75,7 +75,7 @@ ffmpeg -ss <start> -i raw/c01.mp4 -vf "fps=5,scale=1280:-2" \
 
 ## Lớp nhãn đã chọn (guideline v0)
 
-Lớp chính: `…`, `…`, `…`, `…` — lý do: …
+Lớp chính (5/9): `lane`, `drivable`, `traffic_light`, `traffic_sign`, `crosswalk` — lý do: vạch rõ 3/10 clip, hẻm/vạch mờ 2/10, giao lộ có đèn 3/10, nhiều biển 2/10, vạch qua đường 3/10; cả 10 clip là cảnh đêm nên vạch làn mờ, cần `drivable` bổ trợ cho `lane`. Chi tiết: [`guideline/guideline_v0.pdf`](guideline/guideline_v0.pdf).
 
 Vùng không gán: chữ giờ/tốc độ/GPS in trên hình, nắp capo, vết bẩn trên kính.
 

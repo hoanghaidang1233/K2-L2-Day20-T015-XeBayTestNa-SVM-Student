@@ -156,35 +156,35 @@
       <td><code>lane</code></td>
       <td>Polyline</td>
       <td><code>color</code> (<code>white</code>/<code>yellow</code>), <code>style</code> (<code>solid</code>/<code>dashed</code>/<code>double</code>), <code>occluded</code> (<code>true</code>/<code>false</code>)</td>
-      <td>Phủ các đoạn đường lớn có vạch rõ (<code>[≥2]/10</code> clip) và kiểm soát độ lệch vạch ≤ 5 px.</td>
+      <td>Phủ các đoạn đường lớn có vạch rõ (<code>3/10</code> clip: c01, c07, c08) và kiểm soát độ lệch vạch ≤ 5 px.</td>
     </tr>
     <tr>
       <td><code>drivable</code></td>
       <td>Polygon</td>
       <td><code>occluded</code> (<code>true</code>/<code>false</code>)</td>
-      <td>Phủ các đoạn hẻm nhỏ, vạch mờ hoặc không vạch (<code>[≥2]/10</code> clip) — xác định vùng xe chạy được.</td>
+      <td>Phủ các đoạn hẻm nhỏ, vạch mờ hoặc không vạch (<code>2/10</code> clip: c03, c05) — xác định vùng xe chạy được.</td>
     </tr>
     <tr>
       <td><code>traffic_light</code></td>
       <td>BBox</td>
       <td><code>color</code> (<code>red</code>/<code>yellow</code>/<code>green</code>/<code>off</code>/<code>unknown</code>), <code>occluded</code> (<code>true</code>/<code>false</code>)</td>
-      <td>Bắt buộc tại các giao lộ có đèn (<code>[≥2]/10</code> clip) và theo dõi lỗi <code>flicker</code> màu đèn theo thời gian.</td>
+      <td>Bắt buộc tại các giao lộ có đèn (<code>3/10</code> clip: c02, c06, c10 — c10 là overlap clip) và theo dõi lỗi <code>flicker</code> màu đèn theo thời gian.</td>
     </tr>
     <tr>
       <td><code>traffic_sign</code></td>
       <td>BBox</td>
       <td><code>group</code> (<code>cam</code>/<code>nguy_hiem</code>/<code>hieu_lenh</code>/<code>chi_dan</code>/<code>phu</code>), <code>occluded</code> (<code>true</code>/<code>false</code>)</td>
-      <td>Phủ các đoạn nhiều biển báo (<code>[≥2]/10</code> clip), đặc trưng giao thông VN (biển cũ/mới, biển phụ).</td>
+      <td>Phủ các đoạn nhiều biển báo (<code>2/10</code> clip: c04, c09), đặc trưng giao thông VN (biển cũ/mới, biển phụ).</td>
     </tr>
     <tr>
       <td><code>crosswalk</code></td>
       <td>Polygon</td>
       <td><code>occluded</code> (<code>true</code>/<code>false</code>)</td>
-      <td>Xuất hiện tập trung tại giao lộ đô thị (<code>[...]/10</code> clip), giúp kiểm tra độ ổn định polygon giữa các frame.</td>
+      <td>Xuất hiện tập trung tại giao lộ đô thị (<code>3/10</code> clip: c01, c02, c06), giúp kiểm tra độ ổn định polygon giữa các frame.</td>
     </tr>
   </tbody>
 </table>
-<div class="small"><i>4 lớp không chọn ở v0 (<code>road_curb</code>, <code>stop_line</code>, <code>road_arrow</code>, <code>road_text</code>):</i> xuất hiện không đều trên 10 clip hoặc bị xe máy che kín liên tục; tập trung nguồn lực đảm bảo chất lượng 5 lớp cốt lõi. (Cập nhật số liệu <code>x/10</code> khớp <code>sources.csv</code>).</div>
+<div class="small"><i>4 lớp không chọn ở v0 (<code>road_curb</code>, <code>stop_line</code>, <code>road_arrow</code>, <code>road_text</code>):</i> xuất hiện không đều trên 10 clip hoặc bị xe máy che kín liên tục; tập trung nguồn lực đảm bảo chất lượng 5 lớp cốt lõi. Cả 10 clip là <b>cảnh đêm</b> nên vạch làn nhìn chung mờ hơn ban ngày — lý do chọn <code>drivable</code> song song với <code>lane</code>. (Số liệu <code>x/10</code> lấy từ <code>sources.csv</code> và <code>contact_sheet.jpg</code>.)</div>
 
 <h2>2. Năm quy tắc bắt buộc cho gán nhãn chuỗi video (CVAT Tracks)</h2>
 <ol>
