@@ -84,11 +84,16 @@ def main() -> None:
     args = ap.parse_args()
     files = [f for p in args.files for f in (glob.glob(p) or [p])]
 
-    all_issues, population = [], []
+    all_issues, population, hints = [], [], {}
     for path in files:
         ann, clip, issues = check(path)
         all_issues += issues
         population += [(clip, t.id, t.label, f) for t in ann.tracks.values() for f in t.shapes]
+        for t in ann.tracks.values():
+            for f, sh in t.shapes.items():
+                hint = {"traffic_light": ("color", "unknown"), "traffic_sign": ("group", "cam")}.get(t.label)
+                if hint and sh.attr(hint[0]) == hint[1]:
+                    hints[(clip, t.id, f)] = f"{hint[0]}={hint[1]} (giá trị mặc định pre-label — kiểm lại)"
 
     print(f"{len(files)} file, {len(population)} nhãn (track × frame), {len(all_issues)} lỗi tự phát hiện\n")
     print("| Clip | Track | Lớp | Frame | Mã | Chi tiết |\n|---|---|---|---|---|---|")
@@ -102,9 +107,10 @@ def main() -> None:
         Path(args.sheet).parent.mkdir(parents=True, exist_ok=True)
         with open(args.sheet, "w", encoding="utf-8", newline="") as fh:
             w = csv.writer(fh)
-            w.writerow(["sample_id", "clip", "track_id", "label", "frame", "auto_flag", "qc_code", "severity", "note"])
+            w.writerow(["sample_id", "clip", "track_id", "label", "frame", "auto_flag", "hint", "qc_code", "severity", "note"])
             for k, (clip, tid, label, f) in enumerate(sorted(sample), 1):
-                w.writerow([f"S{k:03d}", clip, tid, label, f"{f + 1:03d}", auto.get((clip, tid, f), ""), "", "", ""])
+                w.writerow([f"S{k:03d}", clip, tid, label, f"{f + 1:03d}", auto.get((clip, tid, f), ""),
+                            hints.get((clip, tid, f), ""), "", "", ""])
         print(f"\nĐã ghi {len(sample)} nhãn mẫu vào {args.sheet}: reviewer điền qc_code (để trống nếu đúng), "
               f"severity (nặng/chính/nhẹ) và note.")
 

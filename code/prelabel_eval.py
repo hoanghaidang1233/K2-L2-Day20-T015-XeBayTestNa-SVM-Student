@@ -52,7 +52,9 @@ def main() -> None:
     pairs_by_frame = defaultdict(list)
     for f in range(max(pre.n_frames, cor.n_frames)):
         for label in sorted(set(pre.labels) | set(cor.labels)):
-            sp = [(i, s) for i, s in pre.frame_shapes(f, label) if i in pre_ids]
+            # match against ALL pre-label tracks; --limit only restricts which ones are judged,
+            # so "missed" never counts a human track that matches pre-label track N+1
+            sp = pre.frame_shapes(f, label)
             sc = cor.frame_shapes(f, label)
             for i, j, _ in greedy_match(sp, sc, args.line_thr):
                 hits[(sp[i][0], sc[j][0])] += 1

@@ -73,7 +73,7 @@ def main() -> None:
         imgs = sorted(Path(args.frames, clip).glob("*.jpg"))
         pre = Path(args.prelabel, f"{TEAM}_{clip}_prelabel.xml")
         if len(imgs) != 20:
-            sys.exit(f"{clip}: thấy {len(imgs)} ảnh trong {args.frames}/{clip} (cần 20) — đã git pull chưa?")
+            sys.exit(f"{clip}: thấy {len(imgs)} ảnh trong {args.frames}/{clip} (cần 20) — tải XeBayTestNa_frames.zip từ Drive và giải nén vào thư mục repo")
         plan.append((r["task"].strip(), clip, imgs, pre if pre.exists() else None, export_target(r), r["kind"]))
 
     print(f"{args.member} ({rows[0]['role_r1']}): {len(plan)} task, {20 * len(plan)} frame")

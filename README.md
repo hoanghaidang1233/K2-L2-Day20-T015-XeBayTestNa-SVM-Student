@@ -2,7 +2,7 @@
 
 Gói nộp của nhóm **XeBayTestNa (T015)** cho Lab Ngày 20, AI20K. Nhóm tự thu thập 10 video giao thông Việt Nam quay từ camera phía trước xe, cắt thành 10 clip × 20 frame = **200 frame**, rồi đi hết quy trình gán nhãn: pre-label → gán độc lập → đo đồng thuận → xử lý ca khó → guideline v1 → kiểm tra mẫu → quyết định **Release / Hold / Rework**.
 
-> ⚠️ Repo chỉ dùng trong lớp. Không đưa video gốc lên đây. Mọi ảnh trong repo đã làm mờ biển số, mặt người và che toạ độ GPS.
+> ⚠️ Ảnh dữ liệu (`frames/`, `contact_sheet.jpg`) **tạm để trên GitHub trong lúc làm** và sẽ được gỡ khi hoàn thành (xem [`CLEANUP_DATA.md`](CLEANUP_DATA.md)); bản lưu chính thức để trên Drive (`XeBayTestNa_frames.zip`). Không đưa video gốc lên đây. Ảnh chưa làm mờ biển số / mặt người: ảnh đưa ra ngoài nhóm (slide, form, bảng chung) phải làm mờ trước (QCD-26).
 
 ## Thành viên và vai trò
 
@@ -37,8 +37,8 @@ Round 2 đổi vai: TV4 → Annotator, TV5 → Reviewer, TV2 → Guideline owner
 ├── code/                    # Task 0: pick_segments.py, cut_frames.py, check_dataset.py
 │                            # Task 2: prelabel_eval.py · Task 4/6: iaa.py · Task 6: qc_tracks.py, qc_decide.py
 │                            # cvat_io.py (đọc CVAT XML), test_metrics.py (kiểm bằng ví dụ tính tay)
-├── contact_sheet.jpg        # Ảnh ghép xem nhanh 10 clip
-├── frames/                  # 10 clip × 20 frame, rộng 1280 px
+├── contact_sheet.jpg        # Ảnh ghép xem nhanh 10 clip   ┐ tạm để trên GitHub khi đang làm;
+├── frames/                  # 10 clip × 20 frame, 1280 px  ┘ gỡ khi nộp (bản Drive: XeBayTestNa_frames.zip)
 │   ├── c01/ XeBayTestNa_c01_001.jpg … _020.jpg
 │   └── … c10/
 ├── guideline/
@@ -99,34 +99,42 @@ Vùng không gán: chữ giờ/tốc độ/GPS in trên hình, nắp capo, vết
 
 ### Pre-label
 
+SAM 3 (text prompt, nuclio function trên CVAT) cho `traffic_light`, `traffic_sign`, `drivable`; `lane`, `crosswalk` vẽ tay. Chi tiết: [`reports/prelabel_report.md`](reports/prelabel_report.md).
+
 | Model | Lớp | Giữ | Sửa | Xoá | Bỏ sót | ID switch trước sửa |
 |---|---|---|---|---|---|---|
-| … | … | … | … | … | … | … |
+| SAM 3 | c02, 10 track đầu (Task 2) | 7 (70%) | 2 (20%) | 1 (10%) | 2 | 0 |
+| SAM 3 | c02, cả 19 track | 13 (68%) | 4 (21%) | 2 (11%) | 2 | 0 |
 
 ### Đồng thuận trên 2 overlap clip
 
+3 người gán (TV1, TV2, TV3) trên c03 + c10. Chi tiết: [`reports/iaa_report.md`](reports/iaa_report.md).
+
 | Chỉ số | v0 | v1 |
 |---|---|---|
-| F1 (IoU ≥ 0,5) | … | … |
-| Độ lệch đường vạch (px, đạt ≤ 5) | … | … |
-| Cohen's kappa | … | … |
-| ID switch | … | … |
-| Flicker | … | … |
+| F1 (IoU ≥ 0,5), trung bình 3 cặp | 0,645 (TV1–TV3 0,931 · TV1–TV2 0,503 · TV2–TV3 0,500) | … |
+| Độ lệch đường vạch (px, đạt ≤ 5) | — (Round 1 không vẽ lane) | … |
+| Cohen's kappa `traffic_light.color` | 0,00 (TV1–TV2, TV2–TV3) | … |
+| ID switch (tổng 3 cặp) | 8 | … |
+| Flicker | 5 (TV2) | … |
 
 ### Edge case và form
 
-- Số ca trong `edge_cases.csv`: … (A: … · B: … · C: … · D: …)
-- Form đã gửi: CR-T015-01 (…), CR-T015-02 (…), CR-T015-03 (…)
+- Số ca trong `edge_cases.csv`: 12 (A: 3 · B: 8 · C: 0 · D: 0 · EC-11 chưa điền)
+- Form (nháp trong [`reports/cr_forms.md`](reports/cr_forms.md)): CR-T015-01 (cụm đèn / đếm ngược), CR-T015-04 (biển quay lưng), CR-T015-05 (biển điểm dừng xe buýt), CR-T015-06 (`drivable` xuyên qua xe) — *chờ gửi / chờ coach*; CR-02, CR-03 cần thêm bằng chứng
+- Guideline v1 nháp: [`guideline/guideline_v1_draft.md`](guideline/guideline_v1_draft.md) · nhật ký: [`guideline/changelog.md`](guideline/changelog.md)
 
 ### Kiểm tra mẫu và quyết định
 
+Phiếu: [`reports/qc2_sheet.csv`](reports/qc2_sheet.csv) (60 nhãn từ 8 clip riêng, kèm cờ tự dò) · memo: [`reports/decision.md`](reports/decision.md).
+
 | Mẫu kiểm | Lỗi nặng | Lỗi chính | Lỗi nhẹ | Lỗi dữ liệu (QCD) |
 |---|---|---|---|---|
-| … nhãn | … | …% | … | … |
+| 60 nhãn | … | …% | … | QCD-26 (repo công khai, frame chưa làm mờ) |
 
-**Quyết định: Release / Hold / Rework** — lý do: …
+**Quyết định: …** — chờ Reviewer chấm phiếu và Round 2 (`python code/qc_decide.py reports/qc2_sheet.csv`).
 
-Rủi ro còn lại: …
+Rủi ro còn lại: 10 clip cùng 1 video đêm; `lane`/`crosswalk` chưa có ở Round 1.
 
 ## Bài học
 
