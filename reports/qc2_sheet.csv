@@ -1,61 +1,61 @@
-sample_id,clip,track_id,label,frame,auto_flag,hint,qc_code,severity,note
-S001,XeBayTestNa_c01_ann1,2,traffic_sign,002,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S002,XeBayTestNa_c01_ann1,2,traffic_sign,006,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S003,XeBayTestNa_c02_ann1,0,drivable,006,QCV-23,,,,
-S004,XeBayTestNa_c02_ann1,3,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S005,XeBayTestNa_c02_ann1,3,traffic_sign,012,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S006,XeBayTestNa_c02_ann1,3,traffic_sign,014,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S007,XeBayTestNa_c02_ann1,4,traffic_sign,003,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S008,XeBayTestNa_c02_ann1,4,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S009,XeBayTestNa_c02_ann1,4,traffic_sign,012,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S010,XeBayTestNa_c02_ann1,4,traffic_sign,014,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S011,XeBayTestNa_c02_ann1,5,traffic_light,010,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S012,XeBayTestNa_c02_ann1,6,traffic_light,003,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S013,XeBayTestNa_c02_ann1,7,traffic_light,009,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S014,XeBayTestNa_c02_ann1,9,traffic_light,013,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S015,XeBayTestNa_c02_ann1,11,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S016,XeBayTestNa_c04_ann2,0,drivable,001,,,,,
-S017,XeBayTestNa_c04_ann2,0,drivable,011,QCV-23,,,,
-S018,XeBayTestNa_c04_ann2,0,drivable,013,QCV-23,,,,
-S019,XeBayTestNa_c04_ann2,0,drivable,018,QCV-23,,,,
-S020,XeBayTestNa_c04_ann2,0,drivable,020,,,,,
-S021,XeBayTestNa_c04_ann2,1,traffic_sign,011,,,,,
-S022,XeBayTestNa_c05_ann2,0,drivable,006,QCV-23,,,,
-S023,XeBayTestNa_c05_ann2,0,drivable,015,QCV-23,,,,
-S024,XeBayTestNa_c06_ann3,0,drivable,006,QCV-23,,,,
-S025,XeBayTestNa_c06_ann3,0,drivable,009,QCV-23,,,,
-S026,XeBayTestNa_c06_ann3,0,drivable,013,QCV-23,,,,
-S027,XeBayTestNa_c06_ann3,0,drivable,020,,,,,
-S028,XeBayTestNa_c06_ann3,4,traffic_sign,010,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S029,XeBayTestNa_c06_ann3,8,traffic_light,003,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S030,XeBayTestNa_c06_ann3,8,traffic_light,015,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S031,XeBayTestNa_c06_ann3,8,traffic_light,017,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S032,XeBayTestNa_c06_ann3,11,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S033,XeBayTestNa_c06_ann3,11,traffic_sign,006,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S034,XeBayTestNa_c06_ann3,11,traffic_sign,013,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S035,XeBayTestNa_c07_ann3,0,drivable,006,QCV-23,,,,
-S036,XeBayTestNa_c07_ann3,0,drivable,008,QCV-23,,,,
-S037,XeBayTestNa_c07_ann3,0,drivable,013,QCV-23,,,,
-S038,XeBayTestNa_c07_ann3,1,traffic_light,010,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S039,XeBayTestNa_c07_ann3,2,traffic_light,014,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S040,XeBayTestNa_c07_ann3,3,traffic_light,020,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S041,XeBayTestNa_c07_ann3,4,traffic_light,018,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S042,XeBayTestNa_c08_ann4,1,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S043,XeBayTestNa_c08_ann4,6,traffic_light,003,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S044,XeBayTestNa_c08_ann4,7,traffic_light,002,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S045,XeBayTestNa_c08_ann4,7,traffic_light,009,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S046,XeBayTestNa_c08_ann4,11,traffic_light,005,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S047,XeBayTestNa_c08_ann4,11,traffic_light,007,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S048,XeBayTestNa_c08_ann4,11,traffic_light,009,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S049,XeBayTestNa_c08_ann4,12,traffic_light,010,,color=unknown (giá trị mặc định pre-label — kiểm lại),,,
-S050,XeBayTestNa_c09_ann5,0,drivable,012,,,,,
-S051,XeBayTestNa_c09_ann5,0,drivable,019,,,,,
-S052,XeBayTestNa_c09_ann5,2,traffic_sign,001,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S053,XeBayTestNa_c09_ann5,2,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S054,XeBayTestNa_c09_ann5,2,traffic_sign,009,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S055,XeBayTestNa_c09_ann5,3,traffic_sign,004,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S056,XeBayTestNa_c09_ann5,4,traffic_sign,008,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S057,XeBayTestNa_c09_ann5,6,traffic_sign,011,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S058,XeBayTestNa_c09_ann5,6,traffic_sign,013,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S059,XeBayTestNa_c09_ann5,7,traffic_sign,018,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
-S060,XeBayTestNa_c09_ann5,8,traffic_sign,017,,group=cam (giá trị mặc định pre-label — kiểm lại),,,
+﻿sample_id,clip,track_id,label,frame,auto_flag,hint,qc_code,severity,note
+S001,XeBayTestNa_c01_ann1,2,traffic_sign,002,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] biển tên đường (chỉ dẫn) để group=cam → chi_dan
+S002,XeBayTestNa_c01_ann1,2,traffic_sign,006,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] biển tên đường (chỉ dẫn) để group=cam → chi_dan
+S003,XeBayTestNa_c02_ann1,0,drivable,006,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S004,XeBayTestNa_c02_ann1,3,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S005,XeBayTestNa_c02_ann1,3,traffic_sign,012,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S006,XeBayTestNa_c02_ann1,3,traffic_sign,014,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S007,XeBayTestNa_c02_ann1,4,traffic_sign,003,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] biển đường một chiều (mũi tên trắng nền xanh, nhóm 4xx) để group=cam → chi_dan"
+S008,XeBayTestNa_c02_ann1,4,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] biển đường một chiều (mũi tên trắng nền xanh, nhóm 4xx) để group=cam → chi_dan"
+S009,XeBayTestNa_c02_ann1,4,traffic_sign,012,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] biển đường một chiều (mũi tên trắng nền xanh, nhóm 4xx) để group=cam → chi_dan"
+S010,XeBayTestNa_c02_ann1,4,traffic_sign,014,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] biển đường một chiều (mũi tên trắng nền xanh, nhóm 4xx) để group=cam → chi_dan"
+S011,XeBayTestNa_c02_ann1,5,traffic_light,010,,color=unknown (giá trị mặc định pre-label — kiểm lại),GAN-THUA,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] bảng đếm ngược số ""20"" gán là traffic_light — CR-T015-01: không gán đếm ngược"
+S012,XeBayTestNa_c02_ann1,6,traffic_light,003,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S013,XeBayTestNa_c02_ann1,7,traffic_light,009,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S014,XeBayTestNa_c02_ann1,9,traffic_light,013,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang đỏ nhưng color=unknown
+S015,XeBayTestNa_c02_ann1,11,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] biển tên đường (chỉ dẫn) để group=cam → chi_dan
+S016,XeBayTestNa_c04_ann2,0,drivable,001,,,,,[AI kiểm sơ bộ — Reviewer xác nhận] đúng
+S017,XeBayTestNa_c04_ann2,0,drivable,011,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S018,XeBayTestNa_c04_ann2,0,drivable,013,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S019,XeBayTestNa_c04_ann2,0,drivable,018,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S020,XeBayTestNa_c04_ann2,0,drivable,020,,,,,[AI kiểm sơ bộ — Reviewer xác nhận] đúng
+S021,XeBayTestNa_c04_ann2,1,traffic_sign,011,,,,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển người đi bộ qua đường, chi_dan)"
+S022,XeBayTestNa_c05_ann2,0,drivable,006,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S023,XeBayTestNa_c05_ann2,0,drivable,015,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S024,XeBayTestNa_c06_ann3,0,drivable,006,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S025,XeBayTestNa_c06_ann3,0,drivable,009,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S026,XeBayTestNa_c06_ann3,0,drivable,013,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S027,XeBayTestNa_c06_ann3,0,drivable,020,,,,,[AI kiểm sơ bộ — Reviewer xác nhận] đúng
+S028,XeBayTestNa_c06_ann3,4,traffic_sign,010,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S029,XeBayTestNa_c06_ann3,8,traffic_light,003,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S030,XeBayTestNa_c06_ann3,8,traffic_light,015,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S031,XeBayTestNa_c06_ann3,8,traffic_light,017,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S032,XeBayTestNa_c06_ann3,11,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S033,XeBayTestNa_c06_ann3,11,traffic_sign,006,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S034,XeBayTestNa_c06_ann3,11,traffic_sign,013,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S035,XeBayTestNa_c07_ann3,0,drivable,006,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S036,XeBayTestNa_c07_ann3,0,drivable,008,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S037,XeBayTestNa_c07_ann3,0,drivable,013,QCV-23,,QCV-23,nhẹ,[AI kiểm sơ bộ — Reviewer xác nhận] viền drivable giật >10 px giữa 2 frame liền (polygon SAM 3 từng frame); hình frame này vẫn đúng mặt đường
+S038,XeBayTestNa_c07_ann3,1,traffic_light,010,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S039,XeBayTestNa_c07_ann3,2,traffic_light,014,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S040,XeBayTestNa_c07_ann3,3,traffic_light,020,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S041,XeBayTestNa_c07_ann3,4,traffic_light,018,,color=unknown (giá trị mặc định pre-label — kiểm lại),GAN-THUA,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] bbox nằm trên đèn LED trang trí cổng chào, không phải đèn giao thông"
+S042,XeBayTestNa_c08_ann4,1,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S043,XeBayTestNa_c08_ann4,6,traffic_light,003,,color=unknown (giá trị mặc định pre-label — kiểm lại),GAN-THUA,chính,[AI kiểm sơ bộ — Reviewer xác nhận] có vẻ là bảng đếm ngược màu xanh gán là traffic_light (ảnh mờ — Reviewer xem lại)
+S044,XeBayTestNa_c08_ann4,7,traffic_light,002,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S045,XeBayTestNa_c08_ann4,7,traffic_light,009,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S046,XeBayTestNa_c08_ann4,11,traffic_light,005,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-HINH,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] bbox nằm giữa cụm đèn, không ôm trọn cụm (CR-T015-01) + color=unknown"
+S047,XeBayTestNa_c08_ann4,11,traffic_light,007,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S048,XeBayTestNa_c08_ann4,11,traffic_light,009,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,[AI kiểm sơ bộ — Reviewer xác nhận] đèn đang xanh nhưng color=unknown (giữ mặc định pre-label)
+S049,XeBayTestNa_c08_ann4,12,traffic_light,010,,color=unknown (giá trị mặc định pre-label — kiểm lại),SAI-HINH,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] bbox chỉ ôm 1 bóng đèn trên, cụm kéo dài xuống dưới (CR-T015-01) + color=unknown"
+S050,XeBayTestNa_c09_ann5,0,drivable,012,,,,,[AI kiểm sơ bộ — Reviewer xác nhận] đúng
+S051,XeBayTestNa_c09_ann5,0,drivable,019,,,,,[AI kiểm sơ bộ — Reviewer xác nhận] đúng
+S052,XeBayTestNa_c09_ann5,2,traffic_sign,001,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S053,XeBayTestNa_c09_ann5,2,traffic_sign,005,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S054,XeBayTestNa_c09_ann5,2,traffic_sign,009,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S055,XeBayTestNa_c09_ann5,3,traffic_sign,004,,group=cam (giá trị mặc định pre-label — kiểm lại),GAN-THUA,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] vật mờ, có vẻ là mặt sau biển (CR-T015-04: không gán) — Reviewer xem lại"
+S056,XeBayTestNa_c09_ann5,4,traffic_sign,008,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S057,XeBayTestNa_c09_ann5,6,traffic_sign,011,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] biển phụ chữ ""CẤM…"" dưới biển chính để group=cam → phu"
+S058,XeBayTestNa_c09_ann5,6,traffic_sign,013,,group=cam (giá trị mặc định pre-label — kiểm lại),SAI-THUOC-TINH,chính,"[AI kiểm sơ bộ — Reviewer xác nhận] biển phụ chữ ""CẤM…"" dưới biển chính để group=cam → phu"
+S059,XeBayTestNa_c09_ann5,7,traffic_sign,018,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"
+S060,XeBayTestNa_c09_ann5,8,traffic_sign,017,,group=cam (giá trị mặc định pre-label — kiểm lại),,,"[AI kiểm sơ bộ — Reviewer xác nhận] đúng (biển cấm, group=cam đúng)"

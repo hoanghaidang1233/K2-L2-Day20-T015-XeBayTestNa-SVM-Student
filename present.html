@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>T015 XeBayTestNa — Lab Ngày 20</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1d2433; }
+.slide { width: 1280px; height: 720px; padding: 44px 60px 36px; page-break-after: always; position: relative; overflow: hidden; background: #fff; }
+.slide:last-child { page-break-after: auto; }
+.kicker { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #3a6ea5; font-weight: 600; }
+h1 { font-size: 38px; margin: 6px 0 22px; line-height: 1.15; }
+h2 { font-size: 20px; margin: 0 0 10px; color: #3a6ea5; }
+p, li { font-size: 19px; line-height: 1.45; }
+ul { margin: 0; padding-left: 22px; } li { margin-bottom: 6px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+.card { background: #f3f6fa; border-radius: 10px; padding: 18px 22px; }
+.big { font-size: 46px; font-weight: 700; color: #1d2433; line-height: 1; }
+.lbl { font-size: 15px; color: #5b6475; margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid #dde3ea; text-align: left; }
+th { background: #eef2f7; font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 16px; background: #3a6ea5; border-radius: 3px; display: inline-block; vertical-align: middle; }
+.bar.old { background: #b7c4d4; }
+.warn { color: #b3261e; font-weight: 600; }
+.ok { color: #1e7a3c; font-weight: 600; }
+.foot { position: absolute; bottom: 18px; left: 60px; right: 60px; font-size: 13px; color: #8a93a3; display: flex; justify-content: space-between; }
+.decision { font-size: 64px; font-weight: 800; color: #b3261e; margin: 0; }
+.note { font-size: 15px; color: #5b6475; }
+</style></head><body>
+
+<!-- 1 · Dữ liệu và pre-label -->
+<section class="slide">
+  <div class="kicker">1 · Dữ liệu và pre-label</div>
+  <h1>200 frame đường phố Hà Nội ban đêm, pre-label bằng SAM 3</h1>
+  <div class="cols3" style="margin-bottom:26px">
+    <div class="card"><div class="big">10 × 20</div><div class="lbl">clip × frame · 5 fps · 1280 px</div></div>
+    <div class="card"><div class="big">CC BY</div><div class="lbl">1 video YouTube, 10 đoạn ngẫu nhiên (seed 20)</div></div>
+    <div class="card"><div class="big">5 lớp</div><div class="lbl">lane · drivable · traffic_light · traffic_sign · crosswalk</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>Cảnh</h2>
+      <ul>
+        <li>Giao lộ có đèn 3 · vạch rõ 3 · hẻm/vạch mờ 2 · nhiều biển 2</li>
+        <li>Overlap: <b>c03</b> (hẻm) và <b>c10</b> (giao lộ, xe máy che kín)</li>
+        <li class="warn">Cả 10 clip cùng 1 video đêm: nguồn chưa đa dạng</li>
+      </ul>
+    </div>
+    <div>
+      <h2>SAM 3 trên c02 (19 track)</h2>
+      <table>
+        <tr><th>Giữ</th><th>Sửa</th><th>Xoá</th><th>Bỏ sót</th><th>ID switch</th></tr>
+        <tr><td>13 (68%)</td><td>4 (21%)</td><td>2 (11%)</td><td>2</td><td>0</td></tr>
+      </table>
+      <p class="note" style="margin-top:12px">SAM 3 không có prompt <code>lane</code> và <code>crosswalk</code>, nên 2 lớp này phải vẽ tay. Track nối bằng khoảng cách tâm dự đoán theo vận tốc (IoU thuần làm đứt thành 84 mảnh).</p>
+    </div>
+  </div>
+  <div class="foot"><span>T015 XeBayTestNa · Lab Ngày 20</span><span>1/5</span></div>
+</section>
+
+<!-- 2 · Quy trình và vai trò -->
+<section class="slide">
+  <div class="kicker">2 · Quy trình và vai trò</div>
+  <h1>Mỗi người tự chạy CVAT trên máy mình, dữ liệu chung qua repo</h1>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Người</th><th>Vai Round 1</th><th>Task</th></tr>
+        <tr><td>TV1 · Hoàng Hải Đăng</td><td>Data lead + Annotator 1</td><td>c03, c10, c02, c01</td></tr>
+        <tr><td>TV2 · Nguyễn Khánh Trình</td><td>Annotator 2</td><td>c03, c10, c04, c05</td></tr>
+        <tr><td>TV3 · Trịnh Vinh Khánh</td><td>Annotator 3</td><td>c03, c10, c06, c07</td></tr>
+        <tr><td>TV4 · Trần Ngọc Quân</td><td>Reviewer</td><td>c08 · chốt gold</td></tr>
+        <tr><td>TV5 · Nguyễn Thiên Phúc</td><td>Guideline owner</td><td>c09 · edge case, v1</td></tr>
+      </table>
+      <p class="note">Round 2 đổi vai: TV4 → Annotator, TV5 → Reviewer, TV2 → Guideline owner.</p>
+    </div>
+    <div>
+      <h2>Luồng</h2>
+      <ul>
+        <li><code>cvat_member.py --member TVx</code>: tạo project và task của mình, nạp sẵn pre-label</li>
+        <li>Gán độc lập (overlap làm trước, không trao đổi)</li>
+        <li><code>--export</code> rồi push XML; <code>iaa.py</code> đo đồng thuận</li>
+        <li>12 edge case, 6 form CR (4 chốt vào guideline v1)</li>
+        <li><code>round2_auto.py</code> áp quy tắc v1, <code>make_gold.py</code> đề xuất gold</li>
+        <li><code>qc_tracks.py</code> lấy 60 mẫu, <code>qc_decide.py</code> ra quyết định</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>T015 XeBayTestNa · Lab Ngày 20</span><span>2/5</span></div>
+</section>
+
+<!-- 3 · IAA v0 → v1 -->
+<section class="slide">
+  <div class="kicker">3 · Đồng thuận v0 → v1</div>
+  <h1>TV1 và TV3 khớp nhau; TV2 vẽ khác ở cả đèn lẫn biển</h1>
+  <div class="cols">
+    <div>
+      <h2>F1 theo cặp (c03 + c10, IoU ≥ 0,5)</h2>
+      <table>
+        <tr><th>Cặp</th><th class="n">v0</th><th class="n">v1*</th><th></th></tr>
+        <tr><td>TV1–TV3</td><td class="n">0,931</td><td class="n">0,974</td><td><span class="bar old" style="width:93px"></span><br><span class="bar" style="width:97px"></span></td></tr>
+        <tr><td>TV1–TV2</td><td class="n">0,503</td><td class="n">0,559</td><td><span class="bar old" style="width:50px"></span><br><span class="bar" style="width:56px"></span></td></tr>
+        <tr><td>TV2–TV3</td><td class="n">0,500</td><td class="n">0,566</td><td><span class="bar old" style="width:50px"></span><br><span class="bar" style="width:57px"></span></td></tr>
+        <tr><th>Trung bình</th><th class="n">0,645</th><th class="n">0,700</th><th></th></tr>
+      </table>
+      <p class="note">* v1 = Round 1 của từng người + quy tắc v1 áp bằng code (gộp box cụm đèn, đọc màu từ ảnh), rồi sửa tay trên CVAT.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Chỉ số</th><th class="n">v0</th><th class="n">v1*</th></tr>
+        <tr><td>F1 <code>traffic_light</code></td><td class="n">0,543</td><td class="n">0,587</td></tr>
+        <tr><td>F1 <code>traffic_sign</code></td><td class="n">0,595</td><td class="n">0,657</td></tr>
+        <tr><td>Kappa <code>color</code> (TV1–TV2)</td><td class="n">0,00</td><td class="n">1,00†</td></tr>
+        <tr><td>ID switch (3 cặp)</td><td class="n">8</td><td class="n">2</td></tr>
+        <tr><td>Flicker</td><td class="n">5</td><td class="n">0</td></tr>
+        <tr><td>Lệch đường vạch</td><td class="n">—</td><td class="n">—</td></tr>
+      </table>
+      <p class="note">† Máy điền màu cho cả hai người nên kappa bằng 1 là đương nhiên. <code>drivable</code> F1 = 1 vì cả 3 người giữ nguyên polygon SAM 3. Chưa ai vẽ <code>lane</code>.</p>
+    </div>
+  </div>
+  <div class="foot"><span>T015 XeBayTestNa · Lab Ngày 20</span><span>3/5</span></div>
+</section>
+
+<!-- 4 · 2 edge case + form -->
+<section class="slide">
+  <div class="kicker">4 · Edge case và form</div>
+  <h1>Hai ca làm F1 tụt nhiều nhất đều do guideline thiếu (loại B)</h1>
+  <div class="cols">
+    <div class="card">
+      <h2>EC-08 · Cụm đèn và đếm ngược (c10)</h2>
+      <ul>
+        <li>TV2 vẽ <b>từng bóng + ô đếm ngược</b>: 145 box, trung vị 242 px²</li>
+        <li>TV1, TV3 vẽ <b>cả cụm</b>: ~80 box, ~1 300 px²</li>
+        <li>F1 đèn TV2 so với người khác: 0,33–0,36</li>
+      </ul>
+      <p><b>CR-T015-01</b>: 1 bbox cho mỗi cụm đèn; ô đếm ngược không gộp và không gán; bắt buộc chọn <code>color</code>.</p>
+    </div>
+    <div class="card">
+      <h2>EC-06 / EC-07 · Biển nào được gán?</h2>
+      <ul>
+        <li>c10: TV2 xoá 2 biển tròn <b>quay lưng</b>, TV1 và TV3 giữ (F1 biển 0,42–0,49)</li>
+        <li>c03: chỉ TV3 giữ biển điểm dừng xe buýt và bảng tuyến</li>
+      </ul>
+      <p><b>CR-T015-04</b>: biển chỉ thấy mặt sau → không gán.<br>
+         <b>CR-T015-05</b>: biển xe buýt và bảng tuyến → không gán.</p>
+    </div>
+  </div>
+  <p style="margin-top:20px">12 edge case (A 3 · B 8) · 6 form CR nộp dạng file <code>cr_forms.md</code> (lớp không có Google Form) · 01, 04, 05, 06 đã áp vào v1, chờ coach duyệt · 02, 03 còn mở · <code>guideline/guideline_v1.pdf</code> và <code>changelog.md</code></p>
+  <div class="foot"><span>T015 XeBayTestNa · Lab Ngày 20</span><span>4/5</span></div>
+</section>
+
+<!-- 5 · Quyết định + bài học -->
+<section class="slide">
+  <div class="kicker">5 · Quyết định và bài học</div>
+  <div class="cols" style="align-items:start">
+    <div>
+      <p class="decision">REWORK</p>
+      <p style="margin-top:4px">60 nhãn kiểm · <b>0</b> lỗi nặng · <b class="warn">28 lỗi chính (46,7% &gt; 5%)</b> · 12 lỗi nhẹ</p>
+      <table>
+        <tr><th>Lỗi chính</th><th class="n">Số</th></tr>
+        <tr><td>Đèn sáng rõ nhưng <code>color = unknown</code></td><td class="n">13</td></tr>
+        <tr><td><code>group = cam</code> sai (chỉ dẫn, biển phụ)</td><td class="n">9</td></tr>
+        <tr><td>Gán thừa: đếm ngược, đèn trang trí, mặt sau biển</td><td class="n">4</td></tr>
+        <tr><td>Box không ôm cả cụm đèn</td><td class="n">2</td></tr>
+      </table>
+      <p class="note">Sửa màu bằng code xong vẫn còn 25% lỗi chính. QCD-26: repo công khai với frame chưa làm mờ.</p>
+    </div>
+    <div>
+      <h2>Bài học</h2>
+      <ul>
+        <li><b>Giá trị mặc định của pre-label rất nguy hiểm</b>: người gán giữ nguyên <code>unknown</code> và <code>cam</code>, và đây là lỗi lớn nhất.</li>
+        <li>Đồng thuận cao chưa chắc đã đúng: <code>drivable</code> F1 = 1 chỉ vì không ai sửa SAM 3.</li>
+        <li>Quy tắc "1 vật = 1 box" phải có ví dụ ảnh ngay trong v0. Một người hiểu khác là F1 giảm một nửa.</li>
+        <li>Đa số 2/3 vẫn có thể sai guideline, nên gold cần Reviewer kiểm.</li>
+        <li>Chọn nguồn đa dạng (ngày, mưa, nhiều video) ngay từ đầu.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>T015 XeBayTestNa · Lab Ngày 20</span><span>5/5</span></div>
+</section>
+</body></html>

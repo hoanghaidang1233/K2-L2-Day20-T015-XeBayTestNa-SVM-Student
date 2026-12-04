@@ -4,3 +4,10 @@ raw/
 __pycache__/
 .idea/
 cvat_export/prelabel/raw/
+
+# Dữ liệu ảnh: lưu trên Drive (XeBayTestNa_frames.zip), không đưa lên GitHub
+frames/
+contact_sheet.jpg
+*.jpg
+*.png
+*.zip

@@ -67,16 +67,42 @@ Chưa đo được: **không ai vẽ `lane`** trên overlap clip (0 cặp polyli
 Thêm: c03 `traffic_sign` — chỉ TV3 giữ 2 track (biển điểm dừng xe buýt kèm bảng tuyến, x≈920–993; đã xem ảnh f015) → F1 0,727 với hai người còn lại → **B**, EC-07.
 `drivable` F1 = 1,000 ở mọi cặp vì **cả 3 người giữ nguyên polygon của SAM 3** (không ai sửa) — đồng thuận cao nhưng chưa chắc đúng (EC-04).
 
-## v1 — Round 2 (guideline v1)
+## v1 — Round 2 (quy tắc v1 áp bằng code + sửa tay trên CVAT)
 
-*Điền sau Round 2: chạy lại đúng lệnh trên với file Round 2 / team-gold.*
+Cách làm Round 2:
+1. `code/round2_auto.py` áp quy tắc v1 lên file Round 1 của từng người → `cvat_export/round2_auto/*_r2auto.xml`:
+   - **CR-T015-01**: box `traffic_light` cùng frame chạm nhau / cách nhau < 25 % cạnh box nhỏ → gộp thành 1 box cụm đèn, nối lại track.
+   - **`color`**: đọc từ điểm ảnh (HSV: điểm sáng + bão hoà → đỏ / vàng / xanh, quá ít → `unknown`), làm mượt đa số 3 frame/track.
+2. Nạp lên CVAT (`code/cvat_review_upload.py`), **kiểm và sửa tay**, rồi tải về (`--export`). Những gì đã sửa tay:
+   - c10 TV2: sửa box đèn còn tách bóng (128 → 112 nhãn, 20 nhãn đổi hình).
+   - c03 TV3: xoá 2 track biển điểm dừng xe buýt + bảng tuyến (15 nhãn).
+   - Không sửa: `group` biển, CR-04 (biển quay lưng của TV1/TV3 ở c10 vẫn còn), `lane`/`crosswalk` vẫn chưa vẽ.
 
-| Chỉ số | v0 | v1 |
+| Chỉ số | v0 (Round 1) | v1 (Round 2) |
 |---|---|---|
-| F1 trung bình 3 cặp | 0,645 | … |
-| F1 `traffic_light` | 0,543 | … |
-| F1 `traffic_sign` | 0,595 | … |
-| Kappa `color` (TV1–TV2) | 0,000 | … |
-| Độ lệch đường vạch (px) | — (chưa vẽ lane) | … |
-| ID switch (tổng 3 cặp) | 8 | … |
-| Flicker (tổng) | 5 | … |
+| F1 trung bình 3 cặp | 0,645 (TV1–TV2 0,503 · TV1–TV3 0,931 · TV2–TV3 0,500) | **0,700** (TV1–TV2 0,559 · TV1–TV3 0,974 · TV2–TV3 0,566) |
+| F1 `traffic_light` (TB 3 cặp) | 0,543 | 0,587 (0,400 · 0,952 · 0,409) |
+| F1 `traffic_sign` (TB 3 cặp) | 0,595 | 0,657 (0,488 · 0,984 · 0,500) |
+| Kappa `color` (TV1–TV2) | 0,000 | 1,000 ⚠️ *màu do máy điền cho cả hai người từ cùng điểm ảnh → kappa 1 là đương nhiên, không đo được người* |
+| Độ lệch đường vạch (px) | — (chưa vẽ lane) | — (chưa vẽ lane) |
+| ID switch (tổng 3 cặp) | 8 | 2 |
+| Flicker (tổng) | 5 (TV2) | 0 |
+
+Đọc kết quả: TV1–TV3 gần như trùng (0,974). TV2 vẫn lệch vì (1) còn box theo bóng đèn ở nhiều frame — đèn 0,40;
+(2) TV2 đã bỏ 2 biển quay lưng đúng CR-04 nhưng TV1, TV3 chưa bỏ — biển 0,49–0,50. Nới ngưỡng gộp tự động lên 60 % thì gộp nhầm
+2 cụm đèn chồng nhau ở c10 f001 và F1 giảm, nên giữ 25 %. Muốn TV2 ↔ người khác ≥ 0,8 cần sửa tay nốt đèn của TV2 và xoá biển quay lưng ở TV1, TV3.
+
+## Team-gold (c03, c10) và F1 từng người so với gold
+
+Lập bằng `code/make_gold.py` (từ 3 file `_r2auto`, mỗi frame × lớp gom nhãn khớp nhau IoU ≥ 0,5; cụm có **≥ 2/3 người** vẽ thì vào gold,
+box = trung bình, thuộc tính = đa số; c10 bỏ 2 biển quay lưng theo CR-T015-04: `--drop 3 --drop 4`), rồi **kiểm trên CVAT** và tải về:
+c03 chỉ còn `drivable` (đã xoá track biển xe buýt), c10 giữ nguyên. Gold: c03 1 track / 20 nhãn, c10 8 track / 112 nhãn.
+File: `cvat_export/XeBayTestNa_c03_gold.xml`, `XeBayTestNa_c10_gold.xml`.
+
+| Người | F1 so với gold — Round 1 | F1 so với gold — Round 2 | Ghi chú |
+|---|---|---|---|
+| TV1 | 0,824 | 0,847 | đèn 0,966; thừa 2 biển quay lưng (biển 0,488) |
+| TV2 | 0,552 | 0,651 | biển 1,000; đèn 0,424 vì còn box theo bóng |
+| TV3 | 0,801 | 0,863 | đèn 0,986; thừa 2 biển quay lưng (biển 0,500) |
+
+Gold lập từ chính nhãn của 3 người nên F1 so với gold cao hơn thực tế.

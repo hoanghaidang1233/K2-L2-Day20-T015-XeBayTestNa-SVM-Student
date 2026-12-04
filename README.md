@@ -2,17 +2,19 @@
 
 Gói nộp của nhóm **XeBayTestNa (T015)** cho Lab Ngày 20, AI20K. Nhóm tự thu thập 10 video giao thông Việt Nam quay từ camera phía trước xe, cắt thành 10 clip × 20 frame = **200 frame**, rồi đi hết quy trình gán nhãn: pre-label → gán độc lập → đo đồng thuận → xử lý ca khó → guideline v1 → kiểm tra mẫu → quyết định **Release / Hold / Rework**.
 
-> ⚠️ Ảnh dữ liệu (`frames/`, `contact_sheet.jpg`) **tạm để trên GitHub trong lúc làm** và sẽ được gỡ khi hoàn thành (xem [`CLEANUP_DATA.md`](CLEANUP_DATA.md)); bản lưu chính thức để trên Drive (`XeBayTestNa_frames.zip`). Không đưa video gốc lên đây. Ảnh chưa làm mờ biển số / mặt người: ảnh đưa ra ngoài nhóm (slide, form, bảng chung) phải làm mờ trước (QCD-26).
+> ⚠️ Ảnh dữ liệu (`frames/`, `contact_sheet.jpg`) **không có trên GitHub**: tải `XeBayTestNa_frames.zip` từ Drive của nhóm rồi giải nén vào thư mục repo (`Expand-Archive XeBayTestNa_frames.zip -DestinationPath .`). Repo chỉ chứa báo cáo, nhãn CVAT và code. Không đưa video gốc lên đây. Ảnh chưa làm mờ biển số / mặt người: ảnh đưa ra ngoài nhóm (slide, form, bảng chung) phải làm mờ trước (QCD-26).
 
 ## Thành viên và vai trò
 
 | Thành viên | Vai Round 1 | Vai Round 2 |
 |---|---|---|
-| … | Data lead + Annotator 1 | … |
-| … | Annotator 2 | … |
-| … | Annotator 3 | … |
-| … | Reviewer | … |
-| … | Guideline owner | … |
+| TV1 · Hoàng Hải Đăng | Data lead + Annotator 1 | Annotator — sửa overlap c03, c10 trên CVAT, kiểm team-gold |
+| TV2 · Nguyễn Khánh Trình | Annotator 2 | Guideline owner |
+| TV3 · Trịnh Vinh Khánh | Annotator 3 | Annotator |
+| TV4 · Trần Ngọc Quân | Reviewer | Annotator |
+| TV5 · Nguyễn Thiên Phúc | Guideline owner | Reviewer — xác nhận phiếu QC 2 |
+
+Mã TV1–TV5 khớp với [`assignments.csv`](assignments.csv).
 
 ## Phân công dữ liệu
 
@@ -36,9 +38,11 @@ Round 2 đổi vai: TV4 → Annotator, TV5 → Reviewer, TV2 → Guideline owner
 ├── sources.csv              # Nguồn và giấy phép/đồng ý của 10 clip
 ├── code/                    # Task 0: pick_segments.py, cut_frames.py, check_dataset.py
 │                            # Task 2: prelabel_eval.py · Task 4/6: iaa.py · Task 6: qc_tracks.py, qc_decide.py
-│                            # cvat_io.py (đọc CVAT XML), test_metrics.py (kiểm bằng ví dụ tính tay)
-├── contact_sheet.jpg        # Ảnh ghép xem nhanh 10 clip   ┐ tạm để trên GitHub khi đang làm;
-├── frames/                  # 10 clip × 20 frame, 1280 px  ┘ gỡ khi nộp (bản Drive: XeBayTestNa_frames.zip)
+│                            # cvat_io.py (đọc/ghi CVAT XML), test_metrics.py (kiểm bằng ví dụ tính tay)
+│                            # Task 6: round2_auto.py (áp quy tắc v1 tự động), make_gold.py (gold đề xuất),
+│                            #         cvat_review_upload.py (nạp r2auto + gold lên CVAT để kiểm)
+├── contact_sheet.jpg        # Ảnh ghép xem nhanh 10 clip   ┐ KHÔNG có trên GitHub —
+├── frames/                  # 10 clip × 20 frame, 1280 px  ┘ tải XeBayTestNa_frames.zip từ Drive
 │   ├── c01/ XeBayTestNa_c01_001.jpg … _020.jpg
 │   └── … c10/
 ├── guideline/
@@ -46,8 +50,9 @@ Round 2 đổi vai: TV4 → Annotator, TV5 → Reviewer, TV2 → Guideline owner
 │   ├── guideline_v1.pdf
 │   └── changelog.md         # Mỗi dòng thay đổi kèm mã form CR-…
 ├── cvat_export/             # CVAT for video 1.1
-│   ├── XeBayTestNa_c01_ann1.xml, _ann2.xml, …, _gold.xml   # overlap clip
-│   └── XeBayTestNa_c03_ann1.xml …                          # clip riêng
+│   ├── XeBayTestNa_c03_ann1/2/3.xml, _c03_gold.xml, c10 tương tự   # overlap clip
+│   ├── XeBayTestNa_c01_ann1.xml … c09_ann5.xml                     # clip riêng
+│   └── round2_auto/*_r2auto.xml                                     # Round 2 overlap
 ├── reports/
 │   ├── prelabel_report.md   # Model, giữ/sửa/xoá/bỏ sót, 3 chỗ bỏ sót
 │   ├── iaa_report.md        # Đồng thuận v0 và v1
@@ -110,35 +115,44 @@ SAM 3 (text prompt, nuclio function trên CVAT) cho `traffic_light`, `traffic_si
 
 3 người gán (TV1, TV2, TV3) trên c03 + c10. Chi tiết: [`reports/iaa_report.md`](reports/iaa_report.md).
 
+**v1 = Round 2**: Round 1 của từng người + quy tắc v1 áp bằng code (`code/round2_auto.py`: gộp box cụm đèn theo CR-T015-01, đọc màu đèn từ ảnh), rồi kiểm và sửa tay trên CVAT (`code/cvat_review_upload.py`, `--export`) → `cvat_export/round2_auto/`.
+Team-gold (`code/make_gold.py`, đa số 2/3 + bỏ biển quay lưng theo CR-04, đã kiểm trên CVAT): `cvat_export/XeBayTestNa_c03_gold.xml`, `XeBayTestNa_c10_gold.xml` — F1 so với gold (Round 2): TV1 0,847 · TV2 0,651 · TV3 0,863.
+
 | Chỉ số | v0 | v1 |
 |---|---|---|
-| F1 (IoU ≥ 0,5), trung bình 3 cặp | 0,645 (TV1–TV3 0,931 · TV1–TV2 0,503 · TV2–TV3 0,500) | … |
-| Độ lệch đường vạch (px, đạt ≤ 5) | — (Round 1 không vẽ lane) | … |
-| Cohen's kappa `traffic_light.color` | 0,00 (TV1–TV2, TV2–TV3) | … |
-| ID switch (tổng 3 cặp) | 8 | … |
-| Flicker | 5 (TV2) | … |
+| F1 (IoU ≥ 0,5), trung bình 3 cặp | 0,645 (TV1–TV3 0,931 · TV1–TV2 0,503 · TV2–TV3 0,500) | 0,700 (0,974 · 0,559 · 0,566) |
+| Độ lệch đường vạch (px, đạt ≤ 5) | — (Round 1 không vẽ lane) | — |
+| Cohen's kappa `traffic_light.color` | 0,00 (TV1–TV2, TV2–TV3) | 1,00 (màu do máy điền — không đo người) |
+| ID switch (tổng 3 cặp) | 8 | 2 |
+| Flicker | 5 (TV2) | 0 |
 
 ### Edge case và form
 
 - Số ca trong `edge_cases.csv`: 12 (A: 3 · B: 8 · C: 0 · D: 0 · EC-11 chưa điền)
-- Form (nháp trong [`reports/cr_forms.md`](reports/cr_forms.md)): CR-T015-01 (cụm đèn / đếm ngược), CR-T015-04 (biển quay lưng), CR-T015-05 (biển điểm dừng xe buýt), CR-T015-06 (`drivable` xuyên qua xe) — *chờ gửi / chờ coach*; CR-02, CR-03 cần thêm bằng chứng
-- Guideline v1 nháp: [`guideline/guideline_v1_draft.md`](guideline/guideline_v1_draft.md) · nhật ký: [`guideline/changelog.md`](guideline/changelog.md)
+- Form ([`reports/cr_forms.md`](reports/cr_forms.md)): CR-T015-01 (cụm đèn / đếm ngược), CR-T015-04 (biển quay lưng), CR-T015-05 (biển điểm dừng xe buýt), CR-T015-06 (`drivable` xuyên qua xe) — đã áp vào v1, **form nộp dạng file** (lớp không có Google Form), chờ coach duyệt; CR-02, CR-03 còn mở
+- Guideline v1: [`guideline/guideline_v1.pdf`](guideline/guideline_v1.pdf) · nhật ký: [`guideline/changelog.md`](guideline/changelog.md)
 
 ### Kiểm tra mẫu và quyết định
 
-Phiếu: [`reports/qc2_sheet.csv`](reports/qc2_sheet.csv) (60 nhãn từ 8 clip riêng, kèm cờ tự dò) · memo: [`reports/decision.md`](reports/decision.md).
+Phiếu: [`reports/qc2_sheet.csv`](reports/qc2_sheet.csv) (60 nhãn từ 8 clip riêng Round 1, AI kiểm sơ bộ trên ảnh — Reviewer xác nhận) · memo: [`reports/decision.md`](reports/decision.md).
 
 | Mẫu kiểm | Lỗi nặng | Lỗi chính | Lỗi nhẹ | Lỗi dữ liệu (QCD) |
 |---|---|---|---|---|
-| 60 nhãn | … | …% | … | QCD-26 (repo công khai, frame chưa làm mờ) |
+| 60 nhãn | 0 | 28 (46,7%) | 12 | QCD-26 (repo công khai, frame chưa làm mờ) |
 
-**Quyết định: …** — chờ Reviewer chấm phiếu và Round 2 (`python code/qc_decide.py reports/qc2_sheet.csv`).
+**Quyết định: Rework** — lỗi chính 46,7% > 5%: 13 đèn sáng rõ vẫn `color = unknown`, 9 biển sai `group`, 4 gán thừa (đếm ngược, đèn trang trí, mặt sau biển), 2 box không ôm cụm đèn (`python code/qc_decide.py reports/qc2_sheet.csv --qcd QCD-26`).
 
-Rủi ro còn lại: 10 clip cùng 1 video đêm; `lane`/`crosswalk` chưa có ở Round 1.
+Rủi ro còn lại: 10 clip cùng 1 video đêm; `lane`/`crosswalk` chưa vẽ; Round 2 đã sửa tay trên 2 clip overlap (c03, c10); 8 clip riêng chưa sửa — phiếu QC chấm trên bản Round 1 của 8 clip này. Overlap còn: đèn TV2 còn box theo bóng, biển quay lưng của TV1/TV3 chưa xoá.
 
 ## Bài học
 
-- …
+- Giá trị mặc định của pre-label (`unknown`, `cam`) bị giữ nguyên là lỗi lớn nhất. Thuộc tính bắt buộc không nên có giá trị mặc định.
+- Đồng thuận cao chưa chắc đã đúng: `drivable` F1 = 1 chỉ vì không ai sửa polygon SAM 3.
+- Quy tắc "1 vật = 1 box" cần ví dụ ảnh ngay trong v0. Một người hiểu khác (bóng đèn thay vì cụm) là F1 giảm còn một nửa.
+- Đa số 2/3 vẫn có thể đi ngược guideline (2 biển quay lưng được 2/3 người giữ), nên gold cần Reviewer kiểm trên CVAT.
+- Chọn nguồn đa dạng (ngày, mưa, nhiều video) ngay từ đầu.
+
+Slide: [`present.pdf`](present.pdf) (nguồn `present.html`).
 
 ---
 AI20K · Lab Ngày 20 · Nhóm T015 XeBayTestNa

@@ -1,8 +1,9 @@
-# Form đề xuất sửa guideline (Task 5) — nháp để gửi Google Form của lớp
+# Form đề xuất sửa guideline (Task 5) — nộp kèm gói của nhóm
 
 Mỗi form theo đúng các cột của lab: `cr_id · team · proposer · evidence · current_rule · problem · proposed_rule · impact`.
-`status / coach_note` do coach điền — **chưa gửi, chưa duyệt**. Ảnh đính kèm phải làm mờ biển số, mặt người (QCD-26).
-Ưu tiên gửi **CR-01, CR-04, CR-05** (có số liệu đồng thuận làm bằng chứng). CR-02, CR-03 cần thêm bằng chứng sau Round 2.
+Lớp không mở Google Form, nên file này là bản form chính thức của nhóm (nộp trong gói Drive).
+`status / coach_note` do coach điền — **đã nộp, chờ coach duyệt**. Ảnh đính kèm phải làm mờ biển số, mặt người (QCD-26).
+Đã áp vào guideline v1: **CR-01, CR-04, CR-05, CR-06**. CR-02, CR-03 còn mở (cần thêm bằng chứng).
 
 ---
 
@@ -37,8 +38,8 @@ Mỗi form theo đúng các cột của lab: `cr_id · team · proposer · evide
 | evidence | c03 f011–f020 (overlap), ảnh f015: biển "Điểm dừng xe buýt" kèm bảng tuyến trên cột (x≈920–993, y≈315–379). TV3 giữ 2 track `traffic_sign` (15 nhãn); TV1, TV2 xoá. **F1 c03 TV1–TV3 = TV2–TV3 = 0,727** (TV1–TV2 = 1,000) |
 | current_rule | v0 không nói tới biển điểm dừng xe buýt / bảng thông tin |
 | problem | Không rõ biển điểm dừng xe buýt (biển chỉ dẫn trong QCVN 41) có thuộc `traffic_sign` không, và bảng thông tin tuyến thuần chữ có gán không |
-| proposed_rule | **Biển hiệu điểm dừng xe buýt gán `traffic_sign`, `group = chi_dan`, bbox chỉ ôm phần biển (ô có biểu tượng xe buýt); bảng thông tin tuyến/lịch trình bên dưới không gán** (không phải biển báo QCVN 41) |
-| impact | c03: TV1, TV2 thêm 1 track (~10 nhãn); TV3 đổi `group` cam → chi_dan và bỏ track bảng tuyến. Kiểm thêm c04, c05 (phố có điểm dừng) |
+| proposed_rule | **Biển hiệu điểm dừng xe buýt và bảng thông tin tuyến/lịch trình → không gán `traffic_sign`**, đưa vào vùng không gán (biển hiệu của dịch vụ xe buýt, không điều khiển giao thông). *Nháp đầu đề xuất gán `chi_dan`; nhóm chốt không gán sau khi kiểm gold c03.* |
+| impact | c03: TV3 xoá 2 track (15 nhãn) — đã làm ở Round 2; TV1, TV2 không đổi. Kiểm thêm c04, c05 (phố có điểm dừng) |
 
 ## CR-T015-06 · `drivable` không bị khoét bởi xe đang chạy (EC-04)
 

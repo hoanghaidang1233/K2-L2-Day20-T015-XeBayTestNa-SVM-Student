@@ -36,8 +36,8 @@ python code/cvat_member.py --member TV2 --dry-run
 python code/cvat_member.py --member TV2
 ```
 
-> Hiện ảnh (`frames/`) vẫn có trong repo. Khi nhóm làm xong và gỡ ảnh khỏi GitHub, tải `XeBayTestNa_frames.zip`
-> từ Drive của nhóm rồi giải nén vào thư mục gốc của repo trước khi chạy:
+> **Bắt buộc:** ảnh (`frames/`) không có trên GitHub. Tải `XeBayTestNa_frames.zip` từ Drive của nhóm rồi giải nén
+> vào thư mục gốc của repo trước khi chạy:
 > `Expand-Archive $HOME\Downloads\XeBayTestNa_frames.zip -DestinationPath .`
 
 Thay `TV2` bằng mã của bạn. Lệnh thứ ba hỏi tài khoản CVAT **trên máy bạn**, rồi tạo project

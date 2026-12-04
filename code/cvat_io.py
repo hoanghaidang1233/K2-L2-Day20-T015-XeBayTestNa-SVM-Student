@@ -177,3 +177,33 @@ def cohen_kappa(x: list, y: list) -> float | None:
     if pe == 1:
         return 1.0  # both raters used one identical category everywhere
     return (po - pe) / (1 - pe)
+
+
+# ---------------------------------------------------------------- writing
+
+def save(ann: Annotation, path: str, task_name: str = "") -> None:
+    """Write an Annotation as CVAT for video 1.1 (every shape a keyframe, outside=1 after each gap/end)."""
+    from xml.sax.saxutils import escape, quoteattr
+
+    out = ['<?xml version="1.0" encoding="utf-8"?>', "<annotations>", "  <version>1.1</version>",
+           f"  <meta><task><name>{escape(task_name)}</name><size>{ann.n_frames}</size><mode>annotation</mode>"
+           f"<original_size><width>{ann.width}</width><height>{ann.height}</height></original_size></task></meta>"]
+    for t in sorted(ann.tracks.values(), key=lambda t: t.id):
+        out.append(f'  <track id="{t.id}" label="{t.label}" source="manual">')
+        frames = sorted(t.shapes)
+        for i, f in enumerate(frames):
+            sh = t.shapes[f]
+            ends = (i + 1 == len(frames) or frames[i + 1] > f + 1) and f + 1 < ann.n_frames
+            for ff, outside in [(f, 0)] + ([(f + 1, 1)] if ends else []):
+                attrs = "".join(f'<attribute name="{k}">{escape(str(v))}</attribute>' for k, v in sh.attrs.items())
+                common = f'frame="{ff}" keyframe="1" outside="{outside}" occluded="{int(sh.occluded)}" z_order="0"'
+                if sh.kind == "box":
+                    (x1, y1), (x2, y2) = sh.points
+                    out.append(f'    <box {common} xtl="{x1:.2f}" ytl="{y1:.2f}" xbr="{x2:.2f}" ybr="{y2:.2f}">{attrs}</box>')
+                else:
+                    pts = ";".join(f"{x:.2f},{y:.2f}" for x, y in sh.points)
+                    out.append(f'    <{sh.kind} {common} points={quoteattr(pts)}>{attrs}</{sh.kind}>')
+        out.append("  </track>")
+    out.append("</annotations>")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out) + "\n")
