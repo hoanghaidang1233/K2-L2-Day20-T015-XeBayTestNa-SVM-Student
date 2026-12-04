@@ -56,7 +56,7 @@ Chạy lại không sao: task đã có thì giữ nguyên nhãn.
 ## 3. Xuất kết quả và nộp
 
 ```powershell
-python code/cvat_member.py --member TV2 --export
+python code/cvat_member.py --member TVx --export   (x là số mã thành viên)
 git pull
 git add cvat_export reports/edge_cases.csv
 git commit -m "Round 1: nhãn của TV2"
